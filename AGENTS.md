@@ -16,6 +16,9 @@ Small games, playable prototypes, and game-dev agent workflows, split out from `
 ## MCP Servers (`.mcp.json`)
 - **`phaser-docs`**: `https://phaser.io/oss/docs/mcp` (HTTP JSON-RPC; official Phaser 4.3 documentation search).
 
+## Design Vocabulary
+- When a request about game feel or design is vague ("make it better"), name the concepts you will change before you build. [Game dev terms](https://gamedev-cheatsheet.com/) has 39, each with an animation and a line to paste into a prompt.
+
 ## Full Game Studio Template
 - `studio/` — **Claude-Code-Game-Studios** v1.3.0 (49 agents, 75 workflow skills, engine/genre references, hooks, and studio tests).
 - Open Claude Code directly in `studio/` when running a full studio workflow (`/prototype` or `/start`); its own `CLAUDE.md` and `.claude/` config apply there.
