@@ -205,6 +205,12 @@
       }, 0x991b1b);
     }
     var hintY = blackoutUnlockedGet() ? 1656 : 1588;
+    if (GB.Board.on()) {
+      makeButton(this, 'board', 'TOP SCORES', ux(540), hintY, 440, 68, function () {
+        self.guideOpen = true; GB.Board.open(0, function () { self.guideOpen = false; });
+      }, C.btn);
+      hintY += 68;
+    }
     this.add.rectangle(ux(540), hintY, 720, 48, 0x050712, 0.86).setDepth(54);
     textImage(this, 'hint', GEO.LAND ? 'ARROWS OR MOUSE MOVE, ENTER STARTS' : 'MOVE BAT: DRAG, MOUSE OR ARROWS', '#E8ECF4', 2, ux(540), hintY);
 
@@ -304,7 +310,15 @@
       audioUnlock(); self.scene.start('TitleScene');
     }, 0x162032);
 
-    GB.Focus.attach(this, this.menuItems);
+    var boardOpen = false;
+    if (GB.Board.on()) {
+      var postable = data.unlimitedLives ? 0 : data.score || 0;   // endless lives would top every board
+      makeButton(this, 'board', postable ? 'POST SCORE' : 'TOP SCORES', GEO.CX, (win || blackoutUnlockedGet()) ? 1580 : 1444, 640, 104, function () {
+        boardOpen = true; GB.Board.open(postable, function () { boardOpen = false; });
+      }, 0x162032);
+    }
+
+    GB.Focus.attach(this, this.menuItems, function () { return !boardOpen; });
     if (GB._setLastState) GB._setLastState({
       scene: 'EndScene', win: win, score: data.score || 0, share: data.share || 0,
       lives: data.lives || 0, bestCombo: data.bestCombo || 0, bestVolley: data.bestVolley || 0, cards: data.cards || [], cardPick: null, grades: grades,

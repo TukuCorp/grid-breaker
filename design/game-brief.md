@@ -18,6 +18,8 @@ Status: the working base. Fever Dream build of 18 Dec 2026, set as the base by t
 
 **Tuning.** `.verify/checks/gridbreaker_sim.py` plays full runs in seconds with a late, slightly inaccurate bat. Aim: median run 10 to 12 minutes, median supply about twice the demand, a missed demand now and then.
 
+**Shared board (owner's go-ahead 2026-12-28).** Optional top ten in `services/scores/`: a nickname, no account. TOP SCORES on the title, POST SCORE after a run; endless-lives runs can look but not post. The game never waits for it and sends nothing until the player opens it. It is off while `GB.SCORES_URL` in `config.js` is empty.
+
 ## The ball matters (owner's go-ahead 2026-12-23)
 
 - **Chain reactions**, lit only by the ball: gas burns along its row, oil burns downward, a furnace blows up its neighbours. Each link adds MULT and a higher note; seven links throw in a new ball. Walls are laid out so there is a best brick to aim at.
@@ -67,7 +69,7 @@ Status: the working base. Fever Dream build of 18 Dec 2026, set as the base by t
 - **Transitions:** Blocks of the new era wall up and drop away in 0.72 s (0.32 s in calm mode); the bat and the live ball stay on top.
 - **Comfort & Caps:** Max 30 balls, 12 drops, and 3 full-screen flashes/s. **Calm mode** disables screen shake, slow motion, hit-stop, and flashes, and halves particles. **Mute** silences both music and synth effects.
 - **Keep:** One-control bat; plain 1976 start that rips open; 6 energy-history eras; custom bitmap fonts; free local generation only; Phaser 4.3 single-file HTML <= 9 MB; every JS source <= 1000 lines.
-- **Out of scope:** Accounts, leaderboards, multiplayer, shop, level editor, paid assets or APIs, renaming the game.
+- **Out of scope:** Accounts, multiplayer, shop, level editor, paid assets or APIs, renaming the game.
 
 ## Next round: tuning
 

@@ -191,3 +191,23 @@ Owner: less code with the same behaviour in `games/` and its build and check scr
 - `check_ball_matters.py`, 18 full games per build: all finished, 16 lives lost on each. Quiet time misses its target on both (0.42 and 0.41 now, 0.45 and 0.42 before).
 - `test_game.py` "surge clears smog" can fail by chance on both builds: a coal brick broken by the surge may leak new smog. S1/A6 depends on how busy the laptop is.
 - Parked for Tung: thumb drag on phones, the reserve slot nothing fills, old `sketches/` copies and the 14 December art check, code only used without the real pictures, the turbine cooldown that runs three times too fast.
+
+## 2026-12-28 Cloud-hosted version with a shared leaderboard
+
+Owner: build the free Google Cloud version with the leaderboard from the masterplan, stop near 15% of the weekly quota, push main. This lifts "leaderboards" from the brief's out-of-scope line; accounts stay out.
+
+### Plan
+- [x] S1 `services/scores/`: one small Node service, scores in Firestore, tested against the Firestore emulator
+- [x] S2 The same service hands out the game, so its address is a complete hosted version
+- [x] S3 `board.js`: TOP SCORES on the title, POST SCORE on the end screen; nickname, no account; off while `GB.SCORES_URL` is empty
+- [x] S4 Browser check: post, view, service down, service off; no request before the player asks
+- [x] S5 Brief, README and deploy steps
+- [ ] S6 Deploy from an Antigravity Remote conversation (owner: needs the personal AI Pro account, Google Cloud consent and terms)
+- [ ] S7 Put the address in `config.js` so the GitHub Pages copy uses the same board
+
+### Results
+- Built and tested, **not deployed**: S6 needs the owner. Steps and the text to paste are in `services/scores/README.md`. Until S7 the GitHub Pages game shows no board and looks as before.
+- `npm test` 10 of 10 and `npm run e2e` `LEADERBOARD_OK` (phone and desktop) in `services/scores/`, both against the Firestore emulator. Bot run with the board off: `OK win in 526s, 18 beats`. The deploy folder, copied out of the repo and installed fresh, serves the game.
+- Found by the checks and the review, fixed: taps on the nickname field reached the game buttons under it; with an equal score someone else's row was marked as yours.
+- Choices: one board for normal and blackout runs; endless-lives runs cannot post; a score is reported by the browser, so it can be faked.
+- Not checked: the real Cloud Run and Firestore, a real phone and its keyboard.

@@ -1,0 +1,35 @@
+{
+  "task": "hosted version with an optional shared leaderboard",
+  "claims": [
+    {
+      "id": "service",
+      "claim": "the service ranks, keeps one best score per player, refuses junk and floods, and serves the game",
+      "run": "cd services/scores && npm test",
+      "expect_output": "pass 10"
+    },
+    {
+      "id": "browser",
+      "claim": "on phone and desktop the board can be read and posted to, asks nothing before it is opened, and the game starts with the service down",
+      "run": "cd services/scores && npm run e2e",
+      "expect_output": "LEADERBOARD_OK"
+    },
+    {
+      "id": "same-look",
+      "claim": "without an address the served page looks like build 6e62864",
+      "run": "rm -rf _bbassets/base-6e62864 && mkdir -p _bbassets/base-6e62864 && git archive 6e62864 docs/gridbreaker | tar -x -C _bbassets/base-6e62864 && python -X utf8 .verify/checks/check_same_look.py _bbassets/base-6e62864/docs/gridbreaker docs/gridbreaker _bbassets/look-web",
+      "expect_output": "PASS"
+    },
+    {
+      "id": "menus",
+      "claim": "menus still work",
+      "run": "python -X utf8 .verify/checks/check_menus.py",
+      "expect_output": "MENUS_OK"
+    },
+    {
+      "id": "build",
+      "claim": "both shipped builds are what build.py makes from the sources",
+      "run": "python -X utf8 .verify/checks/check_build_matches.py",
+      "expect_output": "BUILD_MATCH_OK"
+    }
+  ]
+}

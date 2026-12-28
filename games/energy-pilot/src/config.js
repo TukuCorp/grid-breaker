@@ -4,6 +4,9 @@
   'use strict';
   var GB = (window.GB = window.GB || {});
 
+  // Address of the score service (services/scores), without a slash at the end. Empty: no leaderboard. The service sets it in the page it serves.
+  GB.SCORES_URL = GB.SCORES_URL || '';
+
   // Small helpers every file shares
   GB.clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   GB.rand = function (a, b) { return a + Math.random() * (b - a); };

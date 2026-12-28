@@ -24,7 +24,7 @@ BOSS_IDS = ['baron', 'sturgeon', 'kraken', 'hydra', 'junk', 'dragon']
 SRC_FILES = [
     'config.js', 'assets.js', 'audio.js', 'music.js', 'fireworks.js', 'weapons.js',
     'city.js', 'stages.js', 'bossrig.js', 'bosses.js', 'challenges.js', 'render.js', 'eralook.js', 'eraframe.js', 'debris.js', 'overlays.js',
-    'chains.js', 'entities.js', 'scenes.js', 'focus.js', 'cards.js', 'hud.js', 'scoring.js', 'balls.js', 'game.js',
+    'chains.js', 'entities.js', 'scenes.js', 'focus.js', 'board.js', 'cards.js', 'hud.js', 'scoring.js', 'balls.js', 'game.js',
 ]
 
 MAX_HTML_BYTES = 9 * 1024 * 1024
