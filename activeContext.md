@@ -220,7 +220,7 @@ Owner brief (`afk-2026-12-30-2/grid-breaker.md`): one release command on `main` 
 - [x] T1 Make red mean broken: fix `check_ball_matters.py` quiet-time miss and `games/energy-pilot/test_game.py` S1/A6 + surge-clears-smog flake; verify 3x green on main and red on a deliberate break
 - [x] T2 One release command (build match, bot run, menus, fast repaired checks), named in `AGENTS.md`; verify red when `docs/gridbreaker/` differs from a fresh build
 - [x] T3 GitHub Actions workflow on push and pull request with read-only permissions and pinned versions; verify green on `main` and red on a deliberately broken branch (then delete branch)
-- [ ] T4 Extract test controls and input out of `games/energy-pilot/src/game.js` into mixins and lower its line cap in `build.py`; verify with `check_same_look.py` and a bot run
+- [x] T4 Extract test controls and input out of `games/energy-pilot/src/game.js` into mixins and lower its line cap in `build.py`; verify with `check_same_look.py` and a bot run
 - [ ] T5 Era practice mode: mode as data (list of eras + rules), separate choice on the title for eras already reached; verify bot finishes a practice era and main run on phone and desktop, inspect title and end screenshots
 
 ### Results

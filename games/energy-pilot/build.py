@@ -24,11 +24,12 @@ BOSS_IDS = ['baron', 'sturgeon', 'kraken', 'hydra', 'junk', 'dragon']
 SRC_FILES = [
     'config.js', 'assets.js', 'audio.js', 'music.js', 'fireworks.js', 'weapons.js',
     'city.js', 'stages.js', 'bossrig.js', 'bosses.js', 'challenges.js', 'render.js', 'eralook.js', 'eraframe.js', 'debris.js', 'overlays.js',
-    'chains.js', 'entities.js', 'scenes.js', 'focus.js', 'board.js', 'cards.js', 'hud.js', 'scoring.js', 'balls.js', 'game.js',
+    'chains.js', 'entities.js', 'scenes.js', 'focus.js', 'board.js', 'cards.js', 'hud.js', 'scoring.js', 'balls.js', 'playinput.js', 'playtest.js', 'game.js',
 ]
 
 MAX_HTML_BYTES = 9 * 1024 * 1024
 MAX_SRC_LINES = 1000
+FILE_LINE_CAPS = {'game.js': 650}
 
 
 def drop_corner_mark(im):
@@ -229,11 +230,12 @@ def check_src_lines():
         if not os.path.exists(p):
             raise FileNotFoundError(f'Missing source module: {p}')
         lines = len(open(p, encoding='utf-8').readlines())
+        cap = FILE_LINE_CAPS.get(name, MAX_SRC_LINES)
         print(f'  src/{name}: {lines} lines')
-        if lines > MAX_SRC_LINES:
-            over.append(f'{name} ({lines} > {MAX_SRC_LINES})')
+        if lines > cap:
+            over.append(f'{name} ({lines} > {cap})')
     if over:
-        raise RuntimeError('Source file(s) exceed 1000-line cap: ' + ', '.join(over))
+        raise RuntimeError('Source file(s) exceed line cap: ' + ', '.join(over))
 
 
 def page(scripts):
