@@ -13,8 +13,9 @@ G="window.__GB_TEST__"
 def st(p): return p.evaluate(G+".getState()")
 res={}
 with sync_playwright() as pw:
-    try: b=pw.chromium.launch(args=['--use-angle=d3d11','--enable-gpu','--autoplay-policy=no-user-gesture-required'])
-    except Exception: b=pw.chromium.launch(channel='chrome',args=['--use-angle=d3d11','--enable-gpu','--mute-audio'])
+    gpu = ['--use-angle=d3d11', '--enable-gpu'] if sys.platform == 'win32' else []
+    try: b=pw.chromium.launch(args=gpu+['--autoplay-policy=no-user-gesture-required'])
+    except Exception: b=pw.chromium.launch(channel='chrome',args=gpu+['--mute-audio'])
     def ctx(phone):
         c=b.new_context(viewport={'width':393,'height':852} if phone else {'width':1440,'height':900},device_scale_factor=2 if phone else 1,has_touch=phone,is_mobile=phone)
         p=c.new_page(); errs=[]; p.on('pageerror',lambda e:errs.append(str(e))); p.on('console',lambda m:errs.append(m.text) if m.type=='error' and 'favicon' not in m.text else None)
