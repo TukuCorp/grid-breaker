@@ -7093,7 +7093,14 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
 
     this.skinEra(startEra);
     if (!GB.Assets.ready(GB.Assets.eraKeys(startEra))) {
-      this.waitArt(GB.Assets.eraKeys(startEra), function () { this.stage.applyEra(startEra, !this.rippedOpen); });
+      this.waitArt(GB.Assets.eraKeys(startEra), function () {
+        if (startEra === 'asia' && this.textures.exists('bricks_asia')) this.textures.remove('bricks_asia');
+        GB.Look.ensureEra(this, startEra);
+        this.stage.applyEra(startEra, !this.rippedOpen);
+        this.weapons.setEra(startEra);
+        this.world.buildWall(startEra);
+        this.eraBrickTotal = this.world.initialCount || 1;
+      });
     }
 
     this.aimBall = this.addBall(this.batX, GEO.BAT_Y - 170, 180, -CFG.ballSpeed, {});
