@@ -6972,7 +6972,8 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     this.initScoring(startEra);
 
     this.holding = 0;
-    GB.Look.ensureEra(this, startEra);
+    GB.Look.ensureEra(this, 'ny');
+    if (startEra !== 'ny') GB.Look.ensureEra(this, startEra);
     GB.Assets.eraBegan(startEra);
     this.stage = GB.Stages.createStageRenderer(this);
     this.stage.applyEra(startEra, !this.rippedOpen);
