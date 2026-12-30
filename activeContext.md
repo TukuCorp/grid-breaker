@@ -211,3 +211,17 @@ Owner: build the free Google Cloud version with the leaderboard from the masterp
 - Found by the checks and the review, fixed: taps on the nickname field reached the game buttons under it; with an equal score someone else's row was marked as yours.
 - Choices: one board for normal and blackout runs; endless-lives runs cannot post; a score is reported by the browser, so it can be faked.
 - Not checked: the real Cloud Run and Firestore, a real phone and its keyboard.
+
+## 2026-12-30 Release check, CI, PlayScene cleanup, and era practice
+
+Owner brief (`afk-2026-12-30-2/grid-breaker.md`): one release command on `main` where red always means broken, GitHub runs it on every push, `src/game.js` slimmed down with a tighter cap, and era practice mode.
+
+### Plan
+- [x] T1 Make red mean broken: fix `check_ball_matters.py` quiet-time miss and `games/energy-pilot/test_game.py` S1/A6 + surge-clears-smog flake; verify 3x green on main and red on a deliberate break
+- [ ] T2 One release command (build match, bot run, menus, fast repaired checks), named in `AGENTS.md`; verify red when `docs/gridbreaker/` differs from a fresh build
+- [ ] T3 GitHub Actions workflow on push and pull request with read-only permissions and pinned versions; verify green on `main` and red on a deliberately broken branch (then delete branch)
+- [ ] T4 Extract test controls and input out of `games/energy-pilot/src/game.js` into mixins and lower its line cap in `build.py`; verify with `check_same_look.py` and a bot run
+- [ ] T5 Era practice mode: mode as data (list of eras + rules), separate choice on the title for eras already reached; verify bot finishes a practice era and main run on phone and desktop, inspect title and end screenshots
+
+### Results
+(in progress)

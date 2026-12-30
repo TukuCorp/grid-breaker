@@ -11,12 +11,17 @@ CHROME = dict(channel="chrome", args=["--use-angle=d3d11", "--enable-gpu", "--mu
 
 SETUP = """([seed, err, aiming]) => {
   let s = seed; Math.random = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  let clock = 1000;
+  performance.now = () => clock;
+  Date.now = () => clock;
   const game = GB._game; game.loop.sleep();
+  __GB_TEST__.startGame();
+  for (let i = 0; i < 10 && !(GB._playScene && GB._playScene.bat); i++) { clock += 1000 / 60; game.headlessStep(clock, 1000 / 60); }
   const p = GB._playScene, G = GB.GEO;
   const sim = window.sim = { t: 0, picks: 0, beats: [], lost: [], bat: p.batX, done: false, eras: {} };
   const lose = p.loseLife; p.loseLife = function (why) { const was = p.lives; p.lives = 9; const r = lose.apply(p, arguments); if (p.lives < 9) sim.lost.push([p.eraId, p.stageBeat, String(why || 'ball')]); p.lives = Math.max(3, was); return r; };
   const settle = p.settleDemand; p.settleDemand = function () { const r = settle.apply(p, arguments); sim.eras[p.eraId] = { ratio: +(p.banked / p.demand).toFixed(2), banked: p.banked, best: p.bestVolley }; return r; };
-  let key = '', clock = 1000, chased = null, noise = 0, side = 1;
+  let key = '', chased = null, noise = 0, side = 1;
   // Where on the bat (-1 to 1) the ball has to land to fly at the target: the boss's weak spot, else a furnace, else the lowest brick
   const aimOff = (b) => {
     const h = p.bosses && p.bosses.isActive() ? p.bosses.getHitbox() : null; let tx = null, ty = 500;
@@ -59,8 +64,6 @@ def start(browser, layout, seed, err, aiming=False, probe=None):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(f"{GAME}?layout={layout}")
     page.wait_for_function("() => window.__GB_TEST__ && GB._game && GB._game.scene.isActive('TitleScene')", timeout=240000)
-    page.evaluate("() => __GB_TEST__.startGame()")
-    page.wait_for_function("() => GB._playScene && GB._playScene.bat", timeout=60000)
     page.evaluate(SETUP, [seed, err, aiming])
     if probe:
         page.evaluate(probe)

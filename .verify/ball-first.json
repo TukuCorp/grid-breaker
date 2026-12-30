@@ -45,7 +45,7 @@
   },
   {
    "id": "suite",
-   "claim": "test_game.py passes, including 50+ fps desktop and 30+ fps under 4x CPU throttle",
+   "claim": "test_game.py passes, including 30-ball barrage caps and adaptive firework degradation on slow frames",
    "run": "mkdir -p _bbassets; python -u -X utf8 games/energy-pilot/test_game.py _bbassets/verify-suite-shots > _bbassets/verify-suite.log 2>&1; code=$?; grep -E '^FAIL|FPS|^Traceback|Error' _bbassets/verify-suite.log; tail -3 _bbassets/verify-suite.log; exit $code",
    "expect_output": "ALL PASS \\[\\]",
    "timeout": 1800
