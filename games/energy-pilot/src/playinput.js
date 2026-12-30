@@ -113,7 +113,7 @@
     this.paused = true;
     this.pauseMenu = GB.Focus.openPause(this, {
       resume: function () { self.closePause(); },
-      restart: function () { self.scene.start('PlayScene', { calmMode: self.calmMode, unlimitedLives: self.unlimitedLives, blackoutMode: self.blackoutMode }); },
+      restart: function () { self.scene.start('PlayScene', { calmMode: self.calmMode, unlimitedLives: self.unlimitedLives, blackoutMode: self.blackoutMode, mode: self.mode }); },
       guide: function () { self.openGuide(); },
       sound: function () { self.toggleMute(); },
       calm: function () { GB._applyCalmMode(!self.calmMode); },

@@ -24,6 +24,7 @@
       rippedOpen: false, musicPlaying: false, shaking: false,
       surge: 0, reserveId: null, highContrast: !!GB._highContrast, trailsOff: !!GB._trailsOff,
       blackoutMode: false, blackoutUnlocked: UI.blackoutUnlockedGet(), clearedEras: UI.clearedErasGet(),
+      reachedEras: UI.reachedErasGet(), mode: 'main', modeEras: ORDER.slice(),
       lastToast: null, guideOpen: false,
       volley: { mw: 0, mult: 1, hits: 0 }, demand: GB.DEMAND.ny, banked: 0, bestVolley: 0, lastPayout: 0, sweep: 0, cards: [], cardPick: null
     };
@@ -50,6 +51,7 @@
     window.__GB_TEST__ = {
       getState: function () { var p = activePlay(); if (p) return p.getState(); return lastState ? Object.assign({}, lastState) : defaultState(); },
       startGame: function () { var p = activePlay(); if (p) p.resetRun(); else ensurePlay(); },
+      startPractice: function (eraId) { var g = GB._game; if (g) { g.scene.stop('TitleScene'); g.scene.stop('EndScene'); g.scene.start('PlayScene', { calmMode: GB._calmMode, unlimitedLives: !!GB._unlimitedLives, mode: GB.practiceMode(eraId) }); } },
       jumpEra: function (eraId) { queueOrRun(function (p) { p.jumpEra(eraId); }); },
       spawnDrop: function (dropId, catchNow) { queueOrRun(function (p) { p.testSpawnDrop(dropId, catchNow); }); },
       spawnEnemy: function (enemyId) { queueOrRun(function (p) { p.testSpawnEnemy(enemyId); }); },
@@ -118,7 +120,9 @@
       surge: this.world ? (this.world.surge || 0) : 0, reserveId: this.world ? (this.world.reserveId || null) : null,
       highContrast: !!this.highContrast, trailsOff: !!this.trailsOff,
       blackoutMode: !!this.blackoutMode, blackoutUnlocked: UI.blackoutUnlockedGet(),
-      clearedEras: UI.clearedErasGet(), lastToast: this.lastToast || null,
+      clearedEras: UI.clearedErasGet(), reachedEras: UI.reachedErasGet(),
+      mode: this.mode ? this.mode.id : 'main', modeEras: this.mode ? this.mode.eras.slice() : ORDER.slice(),
+      lastToast: this.lastToast || null,
       paused: !!this.paused, guideOpen: !!this.guideOpen
     });
   };

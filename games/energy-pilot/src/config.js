@@ -94,6 +94,22 @@
   GB.ERA_ORDER = ['ny', 'niagara', 'denmark', 'europe', 'vietnam', 'asia'];
   GB.ERA_CODES = { ny: 'NY', niagara: 'NI', denmark: 'DK', europe: 'EU', vietnam: 'VN', asia: 'AS' };
 
+  // Game modes as data: an ordered list of eras plus rules. PlayScene and EndScene read the mode object.
+  GB.MODES = {
+    main: { id: 'main', name: 'MAIN RUN', eras: GB.ERA_ORDER.slice(), classicIntro: true, blackout: false, postScore: true, unlockBlackout: true },
+    blackout: { id: 'blackout', name: 'BLACKOUT RUN', eras: GB.ERA_ORDER.slice(), classicIntro: true, blackout: true, postScore: true, unlockBlackout: true }
+  };
+  GB.practiceMode = function (eraId) {
+    var id = GB.ERAS && GB.ERAS[eraId] ? eraId : GB.ERA_ORDER[0];
+    return { id: 'practice', name: 'ERA PRACTICE', eras: [id], classicIntro: false, blackout: false, postScore: false, unlockBlackout: false };
+  };
+  GB.resolveMode = function (data) {
+    data = data || {};
+    if (data.mode && Array.isArray(data.mode.eras) && data.mode.eras.length) return data.mode;
+    if (data.practiceEra && GB.ERAS && GB.ERAS[data.practiceEra]) return GB.practiceMode(data.practiceEra);
+    return data.blackoutMode ? GB.MODES.blackout : GB.MODES.main;
+  };
+
   // Walls leave alleys. Up an alley lies the fuse: gas burns along its row, oil burns downward, and fire sets furnaces off.
   GB.ERAS = {
     ny: {

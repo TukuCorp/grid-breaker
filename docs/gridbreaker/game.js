@@ -96,6 +96,22 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
   GB.ERA_ORDER = ['ny', 'niagara', 'denmark', 'europe', 'vietnam', 'asia'];
   GB.ERA_CODES = { ny: 'NY', niagara: 'NI', denmark: 'DK', europe: 'EU', vietnam: 'VN', asia: 'AS' };
 
+  // Game modes as data: an ordered list of eras plus rules. PlayScene and EndScene read the mode object.
+  GB.MODES = {
+    main: { id: 'main', name: 'MAIN RUN', eras: GB.ERA_ORDER.slice(), classicIntro: true, blackout: false, postScore: true, unlockBlackout: true },
+    blackout: { id: 'blackout', name: 'BLACKOUT RUN', eras: GB.ERA_ORDER.slice(), classicIntro: true, blackout: true, postScore: true, unlockBlackout: true }
+  };
+  GB.practiceMode = function (eraId) {
+    var id = GB.ERAS && GB.ERAS[eraId] ? eraId : GB.ERA_ORDER[0];
+    return { id: 'practice', name: 'ERA PRACTICE', eras: [id], classicIntro: false, blackout: false, postScore: false, unlockBlackout: false };
+  };
+  GB.resolveMode = function (data) {
+    data = data || {};
+    if (data.mode && Array.isArray(data.mode.eras) && data.mode.eras.length) return data.mode;
+    if (data.practiceEra && GB.ERAS && GB.ERAS[data.practiceEra]) return GB.practiceMode(data.practiceEra);
+    return data.blackoutMode ? GB.MODES.blackout : GB.MODES.main;
+  };
+
   // Walls leave alleys. Up an alley lies the fuse: gas burns along its row, oil burns downward, and fire sets furnaces off.
   GB.ERAS = {
     ny: {
@@ -4423,11 +4439,63 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     });
   }
 
+  // ---------- 4. Era practice picker ----------
+  function openPractice(scene, reachedEras, onPick, onClose) {
+    var objects = [], items = [], DEPTH = 110, sel = 0, closed = false;
+    function cleanup() {
+      scene.events.off(SHUTDOWN, cleanup);
+      scene.input.keyboard.off('keydown', onKey);
+      destroyAll(objects);
+    }
+    function finish(fn, arg) { if (closed) return; closed = true; cleanup(); if (fn) fn(arg); }
+    function highlight() {
+      items.forEach(function (it, i) {
+        it.rect.setStrokeStyle(i === sel ? 6 : 4, i === sel ? 0xffd93d : 0xffffff, i === sel ? 1 : 0.85);
+      });
+    }
+    function onKey(e) {
+      if (e.repeat) return;
+      GB.Focus.eat(e);
+      if (e.code === 'Escape') { finish(onClose); return; }
+      if (e.code === 'ArrowUp' || e.code === 'KeyW') { sel = (sel + items.length - 1) % items.length; highlight(); }
+      else if (e.code === 'ArrowDown' || e.code === 'KeyS') { sel = (sel + 1) % items.length; highlight(); }
+      else if (e.code === 'Enter' || e.code === 'Space') items[sel].go();
+    }
+
+    makeRect(scene, objects, GEO.CX, 960, GEO.W, GEO.H, 0x090b12, 0.94, DEPTH).setInteractive();
+    makeText(scene, objects, 'prac_title', 'ERA PRACTICE', '#FFD93D', 5, GEO.CX, 220, DEPTH + 1);
+    makeText(scene, objects, 'prac_sub', 'PICK ANY ERA YOU HAVE REACHED', '#E2E8F0', 3, GEO.CX, 310, DEPTH + 1);
+
+    var n = reachedEras.length, rowH = 126, startY = 470;
+    reachedEras.forEach(function (eraId, idx) {
+      var era = GB.ERAS[eraId], y = startY + idx * rowH;
+      var label = GB.ERA_CODES[eraId] + ' - ' + era.name.toUpperCase();
+      var rect = makeRect(scene, objects, GEO.CX, y, 760, 96, 0x162032, 0.96, DEPTH + 2, 0xffffff, 4).setInteractive({ useHandCursor: true });
+      makeText(scene, objects, 'prac_' + eraId, label, '#FFFFFF', 3, GEO.CX, y, DEPTH + 3);
+      var go = function () { finish(onPick, eraId); };
+      rect.on(Phaser.Input.Events.POINTER_DOWN, go);
+      items.push({ rect: rect, go: go });
+    });
+
+    var backY = Math.max(startY + n * rowH + 64, 1460);
+    var backRect = makeRect(scene, objects, GEO.CX, backY, 360, 84, 0x334155, 1, DEPTH + 2, 0xffffff, 4).setInteractive({ useHandCursor: true });
+    makeText(scene, objects, 'prac_back', 'BACK', '#FFFFFF', 4, GEO.CX, backY, DEPTH + 3);
+    var closeIt = function () { finish(onClose); };
+    backRect.on(Phaser.Input.Events.POINTER_DOWN, closeIt);
+    items.push({ rect: backRect, go: closeIt });
+
+    makeText(scene, objects, 'prac_hint', GEO.LAND ? 'ARROWS AND ENTER TO PICK, ESC BACK' : 'TAP AN ERA OR BACK', '#BCBCBC', 2, GEO.CX, backY + 84, DEPTH + 1);
+    highlight();
+    scene.input.keyboard.on('keydown', onKey);
+    scene.events.once(SHUTDOWN, cleanup);
+  }
+
   GB.Overlays = {
     openGuide: openGuide,
     closeGuide: closeGuide,
     showToast: showToast,
-    drawBadges: drawBadges
+    drawBadges: drawBadges,
+    openPractice: openPractice
   };
 })();
 
@@ -5022,6 +5090,19 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
   function bestSet(v) { try { if (v > bestGet()) localStorage.setItem('gb_best', String(v)); } catch (e) {} }
   function clearedErasGet() { try { var v = JSON.parse(localStorage.getItem('gb_cleared_eras') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function clearedErasAdd(eraId) { if (!eraId) return; try { var a = clearedErasGet(); if (a.indexOf(eraId) < 0) { a.push(eraId); localStorage.setItem('gb_cleared_eras', JSON.stringify(a)); } } catch (e) {} }
+  function reachedErasGet() {
+    var raw = [];
+    try { var v = JSON.parse(localStorage.getItem('gb_reached_eras') || '[]'); if (Array.isArray(v)) raw = v; } catch (e) {}
+    var seen = raw.concat(clearedErasGet());
+    return ORDER.filter(function (id) { return seen.indexOf(id) >= 0; });
+  }
+  function reachedErasAdd(eraId) {
+    if (!eraId || ORDER.indexOf(eraId) < 0) return;
+    try {
+      var a = reachedErasGet();
+      if (a.indexOf(eraId) < 0) { a.push(eraId); localStorage.setItem('gb_reached_eras', JSON.stringify(a)); }
+    } catch (e) {}
+  }
   function blackoutUnlockedGet() { try { return localStorage.getItem('gb_won') === '1'; } catch (e) { return false; } }
   function blackoutUnlock() { try { localStorage.setItem('gb_won', '1'); } catch (e) {} }
   function audioPlay(ev, era, combo) { try { if (GB.Audio && GB.Audio.play) GB.Audio.play(ev, era, combo); } catch (e) {} }
@@ -5125,6 +5206,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
   GB.UI = {
     bestGet: bestGet, bestSet: bestSet,
     clearedErasGet: clearedErasGet, clearedErasAdd: clearedErasAdd,
+    reachedErasGet: reachedErasGet, reachedErasAdd: reachedErasAdd,
     blackoutUnlockedGet: blackoutUnlockedGet, blackoutUnlock: blackoutUnlock,
     audioPlay: audioPlay, audioUnlock: audioUnlock, audioMuted: audioMuted,
     audioSetMuted: audioSetMuted, musicSet: musicSet,
@@ -5211,13 +5293,31 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
       trailsBtn.setLabel(GB._trailsOff ? 'TRAILS: OFF' : 'TRAILS: ON'); audioPlay('toggle', 'ny');
     }, C.btn);
 
-    if (blackoutUnlockedGet()) {
+    var reached = reachedErasGet(), hasBlackout = blackoutUnlockedGet();
+    var startPractice = function (eraId) {
+      audioUnlock(); audioPlay('start', eraId);
+      self.scene.start('PlayScene', { calmMode: calm, unlimitedLives: unlimited, mode: GB.practiceMode(eraId) });
+    };
+    var openPractice = function () {
+      audioUnlock(); audioPlay('toggle', 'ny');
+      self.guideOpen = true;
+      GB.Overlays.openPractice(self, reached, function (eraId) { self.guideOpen = false; startPractice(eraId); }, function () { self.guideOpen = false; });
+    };
+    if (reached.length > 0 && hasBlackout) {
+      makeButton(this, 'practice', 'ERA PRACTICE', ux(364), 1588, 328, 68, openPractice, 0x0e4f66);
+      makeButton(this, 'blackoutrun', 'BLACKOUT RUN', ux(716), 1588, 328, 68, function () {
+        audioUnlock(); audioPlay('start', 'ny');
+        self.scene.start('PlayScene', { calmMode: calm, unlimitedLives: false, blackoutMode: true });
+      }, 0x991b1b);
+    } else if (reached.length > 0) {
+      makeButton(this, 'practice', 'ERA PRACTICE', ux(540), 1588, 440, 68, openPractice, 0x0e4f66);
+    } else if (hasBlackout) {
       makeButton(this, 'blackoutrun', 'BLACKOUT RUN', ux(540), 1588, 440, 68, function () {
         audioUnlock(); audioPlay('start', 'ny');
         self.scene.start('PlayScene', { calmMode: calm, unlimitedLives: false, blackoutMode: true });
       }, 0x991b1b);
     }
-    var hintY = blackoutUnlockedGet() ? 1656 : 1588;
+    var hintY = (reached.length > 0 || hasBlackout) ? 1656 : 1588;
     if (GB.Board.on()) {
       makeButton(this, 'board', 'TOP SCORES', ux(540), hintY, 440, 68, function () {
         self.guideOpen = true; GB.Board.open(0, function () { self.guideOpen = false; });
@@ -5259,11 +5359,11 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     setupCamera(this);
     data = data || {};
     this.menuItems = [];
-    var self = this, win = !!data.win;
+    var self = this, win = !!data.win, mode = GB.resolveMode(data), isPractice = mode.id === 'practice';
     musicSet(win ? 'win' : 'title');
 
     this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x060812, 1).setDepth(0);
-    var bgKey = 'bg-' + (win ? 'asia' : data.era || 'ny');   // a lost run ends where the lights went out
+    var bgKey = 'bg-' + (win && !isPractice ? 'asia' : data.era || 'ny');   // a lost run ends where the lights went out
     if (hasTex(this, bgKey)) coverImage(this, bgKey);
     // V6: Bright celebratory win screen (0.18 light scrim on win vs 0.56 on blackout)
     this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x050712, win ? 0.18 : 0.56).setDepth(2);
@@ -5280,24 +5380,24 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     // Huge celebratory title banner
     var titleBg = this.add.rectangle(GEO.CX, 224, 960, 124, 0x060914, win ? 0.72 : 0.85).setDepth(49);
     titleBg.setStrokeStyle(5, win ? 0xffd93d : 0xff4d6d, 1);
-    textImage(this, 'endtitle', win ? '100% CLEAN GRID!' : 'BLACKOUT', win ? '#52FFB8' : '#FF4D6D', 6, GEO.CX, 224, '#000000');
+    textImage(this, 'endtitle', win ? (isPractice ? 'ERA CLEARED!' : '100% CLEAN GRID!') : 'BLACKOUT', win ? '#52FFB8' : '#FF4D6D', 6, GEO.CX, 224, '#000000');
 
     // Clean translucent stat card
     var statCard = this.add.rectangle(GEO.CX, 505, 840, 344, 0x070a14, win ? 0.72 : 0.84).setDepth(49);
     statCard.setStrokeStyle(4, win ? 0x38e8ff : 0x64748b, 0.92);
     textImage(this, 'endscore', 'SCORE ' + GB.fmt(data.score || 0), '#FFFFFF', 5, GEO.CX, 392, '#000000');
-    textImage(this, 'endshare', 'CLEAN SHARE ' + (data.share || 0) + '%', '#FFD93D', 4, GEO.CX, 480, '#000000');
+    textImage(this, 'endshare', isPractice ? GB.ERAS[data.era || mode.eras[0]].name.toUpperCase() : ('CLEAN SHARE ' + (data.share || 0) + '%'), '#FFD93D', 4, GEO.CX, 480, '#000000');
     textImage(this, 'endcombo', 'BEST VOLLEY ' + GB.fmt(data.bestVolley || 0), '#38E8FF', 3, GEO.CX, 558, '#000000');
-    textImage(this, 'endbest', 'HIGH SCORE ' + GB.fmt(data.best || bestGet()), '#E2E8F0', 3, GEO.CX, 626, '#000000');
+    textImage(this, 'endbest', isPractice ? 'MODE: ERA PRACTICE' : ('HIGH SCORE ' + GB.fmt(data.best || bestGet())), '#E2E8F0', 3, GEO.CX, 626, '#000000');
 
-    // V6: Six BIG phone-readable stage grade tiles (era code + scale-4 grade letter)
-    var grades = data.grades || {};
+    // V6: Stage grade tiles (all 6 eras for main/blackout, or the practiced era)
+    var grades = data.grades || {}, showEras = mode.eras;
     var GRADE_COL = { S: '#FFD93D', A: '#52FFB8', B: '#38E8FF', C: '#F97316' };
     var GRADE_BG = { S: 0x3b2c06, A: 0x0b3528, B: 0x0e2a45, C: 0x3b1d12 };
     var cardW = 148, cardH = 144, gap = 16;
-    var rowW = 6 * cardW + 5 * gap, startX = GEO.CX - rowW / 2 + cardW / 2;
-    for (var gi = 0; gi < ORDER.length; gi++) {
-      var eid = ORDER[gi], gVal = grades[eid] || '-';
+    var rowW = showEras.length * cardW + (showEras.length - 1) * gap, startX = GEO.CX - rowW / 2 + cardW / 2;
+    for (var gi = 0; gi < showEras.length; gi++) {
+      var eid = showEras[gi], gVal = grades[eid] || '-';
       var cx = startX + gi * (cardW + gap), cy = 842;
       var borderHex = GRADE_COL[gVal] || '#64748B';
       var borderInt = parseInt(borderHex.slice(1), 16) || 0x64748b;
@@ -5312,33 +5412,34 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     });
 
     makeButton(this, 'again', 'PLAY AGAIN', GEO.CX, 1170, 640, 108, function () {
-      audioUnlock(); self.scene.start('PlayScene', { calmMode: data.calmMode, unlimitedLives: !!data.unlimitedLives, blackoutMode: !!data.blackoutMode });
+      audioUnlock(); self.scene.start('PlayScene', { calmMode: data.calmMode, unlimitedLives: !!data.unlimitedLives, blackoutMode: !!data.blackoutMode, mode: mode });
     }, 0x15803d);
-    if (win || blackoutUnlockedGet()) {
+    var showBlackout = !isPractice && (win || blackoutUnlockedGet());
+    if (showBlackout) {
       makeButton(this, 'blackoutrun', 'BLACKOUT RUN', GEO.CX, 1308, 640, 104, function () {
         audioUnlock(); self.scene.start('PlayScene', { calmMode: data.calmMode, unlimitedLives: false, blackoutMode: true });
       }, 0x991b1b);
     }
-    makeButton(this, 'title', 'TITLE', GEO.CX, (win || blackoutUnlockedGet()) ? 1444 : 1308, 640, 104, function () {
+    makeButton(this, 'title', 'TITLE', GEO.CX, showBlackout ? 1444 : 1308, 640, 104, function () {
       audioUnlock(); self.scene.start('TitleScene');
     }, 0x162032);
 
     var boardOpen = false;
     if (GB.Board.on()) {
-      var postable = data.unlimitedLives ? 0 : data.score || 0;   // endless lives would top every board
-      makeButton(this, 'board', postable ? 'POST SCORE' : 'TOP SCORES', GEO.CX, (win || blackoutUnlockedGet()) ? 1580 : 1444, 640, 104, function () {
+      var postable = (data.unlimitedLives || !mode.postScore) ? 0 : data.score || 0;   // endless lives and practice never post
+      makeButton(this, 'board', postable ? 'POST SCORE' : 'TOP SCORES', GEO.CX, showBlackout ? 1580 : 1444, 640, 104, function () {
         boardOpen = true; GB.Board.open(postable, function () { boardOpen = false; });
       }, 0x162032);
     }
 
     GB.Focus.attach(this, this.menuItems, function () { return !boardOpen; });
     if (GB._setLastState) GB._setLastState({
-      scene: 'EndScene', win: win, score: data.score || 0, share: data.share || 0,
+      scene: 'EndScene', win: win, mode: mode.id, era: data.era || mode.eras[0], score: data.score || 0, share: data.share || 0,
       lives: data.lives || 0, bestCombo: data.bestCombo || 0, bestVolley: data.bestVolley || 0, cards: data.cards || [], cardPick: null, grades: grades,
       unlimitedLives: !!data.unlimitedLives, balls: 0, drops: 0, dropIds: [],
       enemies: 0, enemyIds: [], bricksRemaining: 0, activeEffects: [], boss: null, challenge: null,
       weapons: [], fusion: null, surge: 0, blackoutMode: !!data.blackoutMode,
-      blackoutUnlocked: blackoutUnlockedGet(), clearedEras: clearedErasGet(), guideOpen: false
+      blackoutUnlocked: blackoutUnlockedGet(), clearedEras: clearedErasGet(), reachedEras: reachedErasGet(), guideOpen: false
     });
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, function () { try { if (self.endFw) self.endFw.destroy(); } catch (e) {} });
@@ -6103,10 +6204,10 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
   var PICK_DELAY = 1.1;      // time to enjoy the last payout before the cards come up
   var DROP_EVERY = 19;       // seconds without a weapon before the wall sends one
 
-  P.initScoring = function () {
+  P.initScoring = function (eraId) {
     this.cards = []; this.cardPick = null; this.pendingPick = null;
     this.volleyNo = 0; this.bestVolley = 0; this.lastPayout = 0; this.storedMw = 0;
-    this.startDemand('ny');
+    this.startDemand(eraId || 'ny');
   };
   P.startDemand = function (eraId) {
     this.demand = GB.DEMAND[eraId] || GB.DEMAND.ny;
@@ -6632,7 +6733,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     this.paused = true;
     this.pauseMenu = GB.Focus.openPause(this, {
       resume: function () { self.closePause(); },
-      restart: function () { self.scene.start('PlayScene', { calmMode: self.calmMode, unlimitedLives: self.unlimitedLives, blackoutMode: self.blackoutMode }); },
+      restart: function () { self.scene.start('PlayScene', { calmMode: self.calmMode, unlimitedLives: self.unlimitedLives, blackoutMode: self.blackoutMode, mode: self.mode }); },
       guide: function () { self.openGuide(); },
       sound: function () { self.toggleMute(); },
       calm: function () { GB._applyCalmMode(!self.calmMode); },
@@ -6695,6 +6796,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
       rippedOpen: false, musicPlaying: false, shaking: false,
       surge: 0, reserveId: null, highContrast: !!GB._highContrast, trailsOff: !!GB._trailsOff,
       blackoutMode: false, blackoutUnlocked: UI.blackoutUnlockedGet(), clearedEras: UI.clearedErasGet(),
+      reachedEras: UI.reachedErasGet(), mode: 'main', modeEras: ORDER.slice(),
       lastToast: null, guideOpen: false,
       volley: { mw: 0, mult: 1, hits: 0 }, demand: GB.DEMAND.ny, banked: 0, bestVolley: 0, lastPayout: 0, sweep: 0, cards: [], cardPick: null
     };
@@ -6721,6 +6823,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     window.__GB_TEST__ = {
       getState: function () { var p = activePlay(); if (p) return p.getState(); return lastState ? Object.assign({}, lastState) : defaultState(); },
       startGame: function () { var p = activePlay(); if (p) p.resetRun(); else ensurePlay(); },
+      startPractice: function (eraId) { var g = GB._game; if (g) { g.scene.stop('TitleScene'); g.scene.stop('EndScene'); g.scene.start('PlayScene', { calmMode: GB._calmMode, unlimitedLives: !!GB._unlimitedLives, mode: GB.practiceMode(eraId) }); } },
       jumpEra: function (eraId) { queueOrRun(function (p) { p.jumpEra(eraId); }); },
       spawnDrop: function (dropId, catchNow) { queueOrRun(function (p) { p.testSpawnDrop(dropId, catchNow); }); },
       spawnEnemy: function (enemyId) { queueOrRun(function (p) { p.testSpawnEnemy(enemyId); }); },
@@ -6789,7 +6892,9 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
       surge: this.world ? (this.world.surge || 0) : 0, reserveId: this.world ? (this.world.reserveId || null) : null,
       highContrast: !!this.highContrast, trailsOff: !!this.trailsOff,
       blackoutMode: !!this.blackoutMode, blackoutUnlocked: UI.blackoutUnlockedGet(),
-      clearedEras: UI.clearedErasGet(), lastToast: this.lastToast || null,
+      clearedEras: UI.clearedErasGet(), reachedEras: UI.reachedErasGet(),
+      mode: this.mode ? this.mode.id : 'main', modeEras: this.mode ? this.mode.eras.slice() : ORDER.slice(),
+      lastToast: this.lastToast || null,
       paused: !!this.paused, guideOpen: !!this.guideOpen
     });
   };
@@ -6840,9 +6945,11 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     UI.setupCamera(this);
     data = data || {};
     var self = this;
+    this.mode = GB.resolveMode(data);
+    var startEra = this.mode.eras[0];
     this.calmMode = !!data.calmMode;
     GB._calmMode = this.calmMode;
-    this.blackoutMode = !!data.blackoutMode;
+    this.blackoutMode = !!this.mode.blackout;
     this.unlimitedLives = data.unlimitedLives != null ? !!data.unlimitedLives : !!GB._unlimitedLives;
     if (this.blackoutMode) this.unlimitedLives = false;
     GB._unlimitedLives = this.unlimitedLives;
@@ -6850,8 +6957,9 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     this.trailsOff = !!GB._trailsOff;
 
     this.paused = false; this.pauseMenu = null; this.guideOpen = false; this.lastToast = null;
-    this.eraId = 'ny'; this.stageBeat = 'wall'; this.rippedOpen = false;
-    this.score = 0; this.lives = this.blackoutMode ? 3 : CFG.lives; this.share = ERAS.ny.shareStart;
+    this.eraId = startEra; this.stageBeat = 'wall'; this.rippedOpen = !(startEra === 'ny' && this.mode.classicIntro);
+    this.score = 0; this.lives = this.blackoutMode ? 3 : CFG.lives; this.share = ERAS[startEra].shareStart;
+    UI.reachedErasAdd(startEra);
     this.combo = 0; this.bestCombo = 0; this.grades = {};
     this.eraTimer = 0; this.eraLivesLost = 0; this.ended = false;
     this._pendingWin = false; this._pendingEnd = false; this._endedScene = false;
@@ -6861,15 +6969,16 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     this.rocketDropGuaranteed = false; this.batShockTimer = 0; this.halos = null;
 
     this.hud = null; this.callouts = null; this.world = null; this.pickView = null;   // left over when the scene restarts
-    this.initScoring();
+    this.initScoring(startEra);
 
     this.holding = 0;
     GB.Look.ensureEra(this, 'ny');
-    GB.Assets.eraBegan('ny');
+    if (startEra !== 'ny') GB.Look.ensureEra(this, startEra);
+    GB.Assets.eraBegan(startEra);
     this.stage = GB.Stages.createStageRenderer(this);
-    this.stage.applyEra('ny', true);
+    this.stage.applyEra(startEra, !this.rippedOpen);
     this.frame = GB.EraFrame.createFrame(this);
-    this.frame.setEra('ny');
+    this.frame.setEra(startEra);
     if (GEO.LAND) {
       // Dark margins beside the field keep the play area readable over a full-width backdrop
       var sideW = GEO.FX0 - 36;
@@ -6881,10 +6990,11 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     this.aimGfx = this.add.graphics().setDepth(18).setVisible(false);
     this.trailGfx = this.add.graphics().setDepth(42).setVisible(false);
     this.dimRect = this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x000000, 0).setDepth(60).setVisible(false);
-    this.bat = this.makeBatSprite('ny');
-    this.fireworks.setEra('ny');
+    this.bat = this.makeBatSprite(startEra);
+    this.fireworks.setEra(startEra);
     this.debris = GB.Debris.create(this);
-    this.scan = this.add.tileSprite(GEO.CX, 960, GEO.W, GEO.H, 'scan_ny').setDepth(44);   // the picture tube, under the ball, the score bar and the cards
+    var scanKey = 'scan_' + startEra;
+    this.scan = this.add.tileSprite(GEO.CX, 960, GEO.W, GEO.H, GB.hasTex(this, scanKey) ? scanKey : 'scan_ny').setDepth(44).setVisible(GB.hasTex(this, scanKey));   // the picture tube, under the ball, the score bar and the cards
     this.lightRig = GB.Look.createLights(this);
 
     this.weapons = GB.Weapons.createSystem(this, {
@@ -6905,7 +7015,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
       shake: function (amt, ms) { self.triggerShake(amt, ms); }
     });
 
-    this.weapons.setEra('ny');
+    this.weapons.setEra(startEra);
 
     this.bosses = GB.Bosses.createManager(this, {
       getFireworks: function () { return self.fireworks; },
@@ -6974,15 +7084,25 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
       }
     });
 
-    this.world.buildWall('ny');
+    this.world.buildWall(startEra);
     this.eraBrickTotal = this.world.initialCount || 1;
-    UI.musicSet('classic');
+    UI.musicSet(this.rippedOpen ? 'wall' : 'classic');
 
     this.surgeBtn = UI.makeButton(this, 'surgebtn', 'SURGE', GEO.ox(175), 1852, 240, 68, function () { self.pressSurgeOrReserve(); }, 0x15803d);
     this.muteBtn = UI.makeButton(this, 'mutebtn', UI.audioMuted() ? 'MUTED' : 'AUDIO', GEO.CX, 1852, 220, 68, function () { self.toggleMute(); }, 0x162032);
     this.guideBtn = UI.makeButton(this, 'guidebtn', 'GUIDE', GEO.ox(905), 1852, 240, 68, function () { self.openGuide(); }, 0x162032);
 
-    this.skinEra('ny');
+    this.skinEra(startEra);
+    if (!GB.Assets.ready(GB.Assets.eraKeys(startEra))) {
+      this.waitArt(GB.Assets.eraKeys(startEra), function () {
+        if (startEra === 'asia' && this.textures.exists('bricks_asia')) this.textures.remove('bricks_asia');
+        GB.Look.ensureEra(this, startEra);
+        this.stage.applyEra(startEra, !this.rippedOpen);
+        this.weapons.setEra(startEra);
+        this.world.buildWall(startEra);
+        this.eraBrickTotal = this.world.initialCount || 1;
+      });
+    }
 
     this.aimBall = this.addBall(this.batX, GEO.BAT_Y - 170, 180, -CFG.ballSpeed, {});
     this.aimTimer = this.aimBall ? 2.0 : 0;
@@ -7062,7 +7182,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
 
   PlayScene.prototype.resetRun = function () {
     if (GB._playScene === this) GB._playScene = null;
-    this.scene.restart({ calmMode: this.calmMode, unlimitedLives: !!this.unlimitedLives, blackoutMode: !!this.blackoutMode });
+    this.scene.restart({ calmMode: this.calmMode, unlimitedLives: !!this.unlimitedLives, blackoutMode: !!this.blackoutMode, mode: this.mode });
   };
 
   PlayScene.prototype.startChallengeBeat = function () {
@@ -7148,13 +7268,15 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     this.share = clamp(this.share + delta * mult, 0, 100);
   };
   PlayScene.prototype.nextEraId = function () {
-    var i = ORDER.indexOf(this.eraId);
-    return (i >= 0 && i < ORDER.length - 1) ? ORDER[i + 1] : null;
+    var list = this.mode.eras, i = list.indexOf(this.eraId);
+    return (i >= 0 && i < list.length - 1) ? list[i + 1] : null;
   };
   PlayScene.prototype.winGame = function () {
     if (this.ended) return;
-    this.ended = true; this.share = 100; this._pendingWin = true;
-    UI.clearedErasAdd('asia'); UI.blackoutUnlock();
+    this.ended = true; this._pendingWin = true;
+    UI.clearedErasAdd(this.eraId);
+    if (this.mode.unlockBlackout) { this.share = 100; UI.blackoutUnlock(); }
+    else this.share = ERAS[this.eraId].shareEnd;
     UI.audioPlay('win', this.eraId);
   };
   PlayScene.prototype.beatWon = function () { return !!this.pendingPick || !!(this.bosses && this.bosses.isDying()); };
@@ -7173,15 +7295,19 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     else if (!this.hasLiveRealBall()) this.spawnServeBall();
   };
   PlayScene.prototype.doEnd = function (win) {
-    if (this._endedScene || this.waitArt(['bg-' + (win ? 'asia' : this.eraId)], function () { this.doEnd(win); })) return;
+    var endEra = (win && this.mode.unlockBlackout) ? 'asia' : this.eraId;
+    if (this._endedScene || this.waitArt(['bg-' + endEra], function () { this.doEnd(win); })) return;
     this._endedScene = true;
-    if (win) { this.share = 100; UI.clearedErasAdd(this.eraId); UI.blackoutUnlock(); }
-    UI.bestSet(this.score);
+    if (win) {
+      UI.clearedErasAdd(this.eraId);
+      if (this.mode.unlockBlackout) { this.share = 100; UI.blackoutUnlock(); }
+    }
+    if (this.mode.postScore) UI.bestSet(this.score);
     UI.audioPlay(win ? 'win' : 'gameover', this.eraId);
     this.hud = null;
     GB._setLastState(this.buildState('EndScene'));
     this.scene.start('EndScene', {
-      win: win, era: this.eraId, score: this.score, share: Math.round(this.share * 10) / 10,
+      win: win, era: this.eraId, mode: this.mode, score: this.score, share: Math.round(this.share * 10) / 10,
       lives: this.lives, best: UI.bestGet(), bestCombo: this.bestCombo, bestVolley: this.bestVolley, grades: this.grades,
       cards: this.cards.map(function (c) { return { id: c.id, lvl: c.lvl }; }),
       calmMode: this.calmMode, unlimitedLives: !!this.unlimitedLives,
@@ -7191,6 +7317,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
 
   PlayScene.prototype.switchEra = function (nextId) {
     var era = ERAS[nextId];
+    UI.reachedErasAdd(nextId);
     GB.Look.ensureEra(this, nextId);
     this.world.clearEnemies('chain');
     if (this.bosses) this.bosses.clear();
