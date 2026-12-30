@@ -5,8 +5,9 @@ Hard targets (red means broken):
   weapon share   bricks broken by weapons, not by the ball or a chain it set off (at most 0.40)
   challenges     won by the aiming bat; winning one sets off the FRENZY (at least 0.40)
 Printed as INFO only (not gated; good builds on main straddle the 2026-12-23 tuning targets):
-  empty returns  main sits right on 0.25 in landscape (0.25-0.29 across good runs)
-  aim pays       card-draw variance swings supply from 1.2x to 7.2x, so portrait aiming/careless dips to 1.20 on main
+  empty returns  main sits right on 0.25 in landscape (0.25 landscape, 0.22 portrait in 6-seed pinned runs)
+  aim pays       card-draw variance swings supply, and the ratio does not isolate aiming (a build where bat bounce
+                 ignores impact position still scores 2.40 landscape / 1.21 portrait and passes BALL_MATTERS_OK)
   quiet time     counts transitions, challenges, and wide-field diagonal ball flights (0.38-0.44 on main)
 Set GB_GAME to the address of another build to measure that one."""
 import statistics as st, sys
