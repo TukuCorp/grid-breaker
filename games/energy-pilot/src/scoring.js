@@ -13,10 +13,10 @@
   var PICK_DELAY = 1.1;      // time to enjoy the last payout before the cards come up
   var DROP_EVERY = 19;       // seconds without a weapon before the wall sends one
 
-  P.initScoring = function () {
+  P.initScoring = function (eraId) {
     this.cards = []; this.cardPick = null; this.pendingPick = null;
     this.volleyNo = 0; this.bestVolley = 0; this.lastPayout = 0; this.storedMw = 0;
-    this.startDemand('ny');
+    this.startDemand(eraId || 'ny');
   };
   P.startDemand = function (eraId) {
     this.demand = GB.DEMAND[eraId] || GB.DEMAND.ny;

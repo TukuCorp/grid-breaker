@@ -9,6 +9,19 @@
   function bestSet(v) { try { if (v > bestGet()) localStorage.setItem('gb_best', String(v)); } catch (e) {} }
   function clearedErasGet() { try { var v = JSON.parse(localStorage.getItem('gb_cleared_eras') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function clearedErasAdd(eraId) { if (!eraId) return; try { var a = clearedErasGet(); if (a.indexOf(eraId) < 0) { a.push(eraId); localStorage.setItem('gb_cleared_eras', JSON.stringify(a)); } } catch (e) {} }
+  function reachedErasGet() {
+    var raw = [];
+    try { var v = JSON.parse(localStorage.getItem('gb_reached_eras') || '[]'); if (Array.isArray(v)) raw = v; } catch (e) {}
+    var seen = raw.concat(clearedErasGet());
+    return ORDER.filter(function (id) { return seen.indexOf(id) >= 0; });
+  }
+  function reachedErasAdd(eraId) {
+    if (!eraId || ORDER.indexOf(eraId) < 0) return;
+    try {
+      var a = reachedErasGet();
+      if (a.indexOf(eraId) < 0) { a.push(eraId); localStorage.setItem('gb_reached_eras', JSON.stringify(a)); }
+    } catch (e) {}
+  }
   function blackoutUnlockedGet() { try { return localStorage.getItem('gb_won') === '1'; } catch (e) { return false; } }
   function blackoutUnlock() { try { localStorage.setItem('gb_won', '1'); } catch (e) {} }
   function audioPlay(ev, era, combo) { try { if (GB.Audio && GB.Audio.play) GB.Audio.play(ev, era, combo); } catch (e) {} }
@@ -112,6 +125,7 @@
   GB.UI = {
     bestGet: bestGet, bestSet: bestSet,
     clearedErasGet: clearedErasGet, clearedErasAdd: clearedErasAdd,
+    reachedErasGet: reachedErasGet, reachedErasAdd: reachedErasAdd,
     blackoutUnlockedGet: blackoutUnlockedGet, blackoutUnlock: blackoutUnlock,
     audioPlay: audioPlay, audioUnlock: audioUnlock, audioMuted: audioMuted,
     audioSetMuted: audioSetMuted, musicSet: musicSet,
@@ -198,13 +212,31 @@
       trailsBtn.setLabel(GB._trailsOff ? 'TRAILS: OFF' : 'TRAILS: ON'); audioPlay('toggle', 'ny');
     }, C.btn);
 
-    if (blackoutUnlockedGet()) {
+    var reached = reachedErasGet(), hasBlackout = blackoutUnlockedGet();
+    var startPractice = function (eraId) {
+      audioUnlock(); audioPlay('start', eraId);
+      self.scene.start('PlayScene', { calmMode: calm, unlimitedLives: unlimited, mode: GB.practiceMode(eraId) });
+    };
+    var openPractice = function () {
+      audioUnlock(); audioPlay('toggle', 'ny');
+      self.guideOpen = true;
+      GB.Overlays.openPractice(self, reached, function (eraId) { self.guideOpen = false; startPractice(eraId); }, function () { self.guideOpen = false; });
+    };
+    if (reached.length > 0 && hasBlackout) {
+      makeButton(this, 'practice', 'ERA PRACTICE', ux(364), 1588, 328, 68, openPractice, 0x0e4f66);
+      makeButton(this, 'blackoutrun', 'BLACKOUT RUN', ux(716), 1588, 328, 68, function () {
+        audioUnlock(); audioPlay('start', 'ny');
+        self.scene.start('PlayScene', { calmMode: calm, unlimitedLives: false, blackoutMode: true });
+      }, 0x991b1b);
+    } else if (reached.length > 0) {
+      makeButton(this, 'practice', 'ERA PRACTICE', ux(540), 1588, 440, 68, openPractice, 0x0e4f66);
+    } else if (hasBlackout) {
       makeButton(this, 'blackoutrun', 'BLACKOUT RUN', ux(540), 1588, 440, 68, function () {
         audioUnlock(); audioPlay('start', 'ny');
         self.scene.start('PlayScene', { calmMode: calm, unlimitedLives: false, blackoutMode: true });
       }, 0x991b1b);
     }
-    var hintY = blackoutUnlockedGet() ? 1656 : 1588;
+    var hintY = (reached.length > 0 || hasBlackout) ? 1656 : 1588;
     if (GB.Board.on()) {
       makeButton(this, 'board', 'TOP SCORES', ux(540), hintY, 440, 68, function () {
         self.guideOpen = true; GB.Board.open(0, function () { self.guideOpen = false; });
@@ -246,11 +278,11 @@
     setupCamera(this);
     data = data || {};
     this.menuItems = [];
-    var self = this, win = !!data.win;
+    var self = this, win = !!data.win, mode = GB.resolveMode(data), isPractice = mode.id === 'practice';
     musicSet(win ? 'win' : 'title');
 
     this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x060812, 1).setDepth(0);
-    var bgKey = 'bg-' + (win ? 'asia' : data.era || 'ny');   // a lost run ends where the lights went out
+    var bgKey = 'bg-' + (win && !isPractice ? 'asia' : data.era || 'ny');   // a lost run ends where the lights went out
     if (hasTex(this, bgKey)) coverImage(this, bgKey);
     // V6: Bright celebratory win screen (0.18 light scrim on win vs 0.56 on blackout)
     this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x050712, win ? 0.18 : 0.56).setDepth(2);
@@ -267,24 +299,24 @@
     // Huge celebratory title banner
     var titleBg = this.add.rectangle(GEO.CX, 224, 960, 124, 0x060914, win ? 0.72 : 0.85).setDepth(49);
     titleBg.setStrokeStyle(5, win ? 0xffd93d : 0xff4d6d, 1);
-    textImage(this, 'endtitle', win ? '100% CLEAN GRID!' : 'BLACKOUT', win ? '#52FFB8' : '#FF4D6D', 6, GEO.CX, 224, '#000000');
+    textImage(this, 'endtitle', win ? (isPractice ? 'ERA CLEARED!' : '100% CLEAN GRID!') : 'BLACKOUT', win ? '#52FFB8' : '#FF4D6D', 6, GEO.CX, 224, '#000000');
 
     // Clean translucent stat card
     var statCard = this.add.rectangle(GEO.CX, 505, 840, 344, 0x070a14, win ? 0.72 : 0.84).setDepth(49);
     statCard.setStrokeStyle(4, win ? 0x38e8ff : 0x64748b, 0.92);
     textImage(this, 'endscore', 'SCORE ' + GB.fmt(data.score || 0), '#FFFFFF', 5, GEO.CX, 392, '#000000');
-    textImage(this, 'endshare', 'CLEAN SHARE ' + (data.share || 0) + '%', '#FFD93D', 4, GEO.CX, 480, '#000000');
+    textImage(this, 'endshare', isPractice ? GB.ERAS[data.era || mode.eras[0]].name.toUpperCase() : ('CLEAN SHARE ' + (data.share || 0) + '%'), '#FFD93D', 4, GEO.CX, 480, '#000000');
     textImage(this, 'endcombo', 'BEST VOLLEY ' + GB.fmt(data.bestVolley || 0), '#38E8FF', 3, GEO.CX, 558, '#000000');
-    textImage(this, 'endbest', 'HIGH SCORE ' + GB.fmt(data.best || bestGet()), '#E2E8F0', 3, GEO.CX, 626, '#000000');
+    textImage(this, 'endbest', isPractice ? 'MODE: ERA PRACTICE' : ('HIGH SCORE ' + GB.fmt(data.best || bestGet())), '#E2E8F0', 3, GEO.CX, 626, '#000000');
 
-    // V6: Six BIG phone-readable stage grade tiles (era code + scale-4 grade letter)
-    var grades = data.grades || {};
+    // V6: Stage grade tiles (all 6 eras for main/blackout, or the practiced era)
+    var grades = data.grades || {}, showEras = mode.eras;
     var GRADE_COL = { S: '#FFD93D', A: '#52FFB8', B: '#38E8FF', C: '#F97316' };
     var GRADE_BG = { S: 0x3b2c06, A: 0x0b3528, B: 0x0e2a45, C: 0x3b1d12 };
     var cardW = 148, cardH = 144, gap = 16;
-    var rowW = 6 * cardW + 5 * gap, startX = GEO.CX - rowW / 2 + cardW / 2;
-    for (var gi = 0; gi < ORDER.length; gi++) {
-      var eid = ORDER[gi], gVal = grades[eid] || '-';
+    var rowW = showEras.length * cardW + (showEras.length - 1) * gap, startX = GEO.CX - rowW / 2 + cardW / 2;
+    for (var gi = 0; gi < showEras.length; gi++) {
+      var eid = showEras[gi], gVal = grades[eid] || '-';
       var cx = startX + gi * (cardW + gap), cy = 842;
       var borderHex = GRADE_COL[gVal] || '#64748B';
       var borderInt = parseInt(borderHex.slice(1), 16) || 0x64748b;
@@ -299,33 +331,34 @@
     });
 
     makeButton(this, 'again', 'PLAY AGAIN', GEO.CX, 1170, 640, 108, function () {
-      audioUnlock(); self.scene.start('PlayScene', { calmMode: data.calmMode, unlimitedLives: !!data.unlimitedLives, blackoutMode: !!data.blackoutMode });
+      audioUnlock(); self.scene.start('PlayScene', { calmMode: data.calmMode, unlimitedLives: !!data.unlimitedLives, blackoutMode: !!data.blackoutMode, mode: mode });
     }, 0x15803d);
-    if (win || blackoutUnlockedGet()) {
+    var showBlackout = !isPractice && (win || blackoutUnlockedGet());
+    if (showBlackout) {
       makeButton(this, 'blackoutrun', 'BLACKOUT RUN', GEO.CX, 1308, 640, 104, function () {
         audioUnlock(); self.scene.start('PlayScene', { calmMode: data.calmMode, unlimitedLives: false, blackoutMode: true });
       }, 0x991b1b);
     }
-    makeButton(this, 'title', 'TITLE', GEO.CX, (win || blackoutUnlockedGet()) ? 1444 : 1308, 640, 104, function () {
+    makeButton(this, 'title', 'TITLE', GEO.CX, showBlackout ? 1444 : 1308, 640, 104, function () {
       audioUnlock(); self.scene.start('TitleScene');
     }, 0x162032);
 
     var boardOpen = false;
     if (GB.Board.on()) {
-      var postable = data.unlimitedLives ? 0 : data.score || 0;   // endless lives would top every board
-      makeButton(this, 'board', postable ? 'POST SCORE' : 'TOP SCORES', GEO.CX, (win || blackoutUnlockedGet()) ? 1580 : 1444, 640, 104, function () {
+      var postable = (data.unlimitedLives || !mode.postScore) ? 0 : data.score || 0;   // endless lives and practice never post
+      makeButton(this, 'board', postable ? 'POST SCORE' : 'TOP SCORES', GEO.CX, showBlackout ? 1580 : 1444, 640, 104, function () {
         boardOpen = true; GB.Board.open(postable, function () { boardOpen = false; });
       }, 0x162032);
     }
 
     GB.Focus.attach(this, this.menuItems, function () { return !boardOpen; });
     if (GB._setLastState) GB._setLastState({
-      scene: 'EndScene', win: win, score: data.score || 0, share: data.share || 0,
+      scene: 'EndScene', win: win, mode: mode.id, era: data.era || mode.eras[0], score: data.score || 0, share: data.share || 0,
       lives: data.lives || 0, bestCombo: data.bestCombo || 0, bestVolley: data.bestVolley || 0, cards: data.cards || [], cardPick: null, grades: grades,
       unlimitedLives: !!data.unlimitedLives, balls: 0, drops: 0, dropIds: [],
       enemies: 0, enemyIds: [], bricksRemaining: 0, activeEffects: [], boss: null, challenge: null,
       weapons: [], fusion: null, surge: 0, blackoutMode: !!data.blackoutMode,
-      blackoutUnlocked: blackoutUnlockedGet(), clearedEras: clearedErasGet(), guideOpen: false
+      blackoutUnlocked: blackoutUnlockedGet(), clearedEras: clearedErasGet(), reachedEras: reachedErasGet(), guideOpen: false
     });
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, function () { try { if (self.endFw) self.endFw.destroy(); } catch (e) {} });

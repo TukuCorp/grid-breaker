@@ -15,9 +15,11 @@
     UI.setupCamera(this);
     data = data || {};
     var self = this;
+    this.mode = GB.resolveMode(data);
+    var startEra = this.mode.eras[0];
     this.calmMode = !!data.calmMode;
     GB._calmMode = this.calmMode;
-    this.blackoutMode = !!data.blackoutMode;
+    this.blackoutMode = !!this.mode.blackout;
     this.unlimitedLives = data.unlimitedLives != null ? !!data.unlimitedLives : !!GB._unlimitedLives;
     if (this.blackoutMode) this.unlimitedLives = false;
     GB._unlimitedLives = this.unlimitedLives;
@@ -25,8 +27,9 @@
     this.trailsOff = !!GB._trailsOff;
 
     this.paused = false; this.pauseMenu = null; this.guideOpen = false; this.lastToast = null;
-    this.eraId = 'ny'; this.stageBeat = 'wall'; this.rippedOpen = false;
-    this.score = 0; this.lives = this.blackoutMode ? 3 : CFG.lives; this.share = ERAS.ny.shareStart;
+    this.eraId = startEra; this.stageBeat = 'wall'; this.rippedOpen = !(startEra === 'ny' && this.mode.classicIntro);
+    this.score = 0; this.lives = this.blackoutMode ? 3 : CFG.lives; this.share = ERAS[startEra].shareStart;
+    UI.reachedErasAdd(startEra);
     this.combo = 0; this.bestCombo = 0; this.grades = {};
     this.eraTimer = 0; this.eraLivesLost = 0; this.ended = false;
     this._pendingWin = false; this._pendingEnd = false; this._endedScene = false;
@@ -36,15 +39,15 @@
     this.rocketDropGuaranteed = false; this.batShockTimer = 0; this.halos = null;
 
     this.hud = null; this.callouts = null; this.world = null; this.pickView = null;   // left over when the scene restarts
-    this.initScoring();
+    this.initScoring(startEra);
 
     this.holding = 0;
-    GB.Look.ensureEra(this, 'ny');
-    GB.Assets.eraBegan('ny');
+    GB.Look.ensureEra(this, startEra);
+    GB.Assets.eraBegan(startEra);
     this.stage = GB.Stages.createStageRenderer(this);
-    this.stage.applyEra('ny', true);
+    this.stage.applyEra(startEra, !this.rippedOpen);
     this.frame = GB.EraFrame.createFrame(this);
-    this.frame.setEra('ny');
+    this.frame.setEra(startEra);
     if (GEO.LAND) {
       // Dark margins beside the field keep the play area readable over a full-width backdrop
       var sideW = GEO.FX0 - 36;
@@ -56,10 +59,11 @@
     this.aimGfx = this.add.graphics().setDepth(18).setVisible(false);
     this.trailGfx = this.add.graphics().setDepth(42).setVisible(false);
     this.dimRect = this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x000000, 0).setDepth(60).setVisible(false);
-    this.bat = this.makeBatSprite('ny');
-    this.fireworks.setEra('ny');
+    this.bat = this.makeBatSprite(startEra);
+    this.fireworks.setEra(startEra);
     this.debris = GB.Debris.create(this);
-    this.scan = this.add.tileSprite(GEO.CX, 960, GEO.W, GEO.H, 'scan_ny').setDepth(44);   // the picture tube, under the ball, the score bar and the cards
+    var scanKey = 'scan_' + startEra;
+    this.scan = this.add.tileSprite(GEO.CX, 960, GEO.W, GEO.H, GB.hasTex(this, scanKey) ? scanKey : 'scan_ny').setDepth(44).setVisible(GB.hasTex(this, scanKey));   // the picture tube, under the ball, the score bar and the cards
     this.lightRig = GB.Look.createLights(this);
 
     this.weapons = GB.Weapons.createSystem(this, {
@@ -80,7 +84,7 @@
       shake: function (amt, ms) { self.triggerShake(amt, ms); }
     });
 
-    this.weapons.setEra('ny');
+    this.weapons.setEra(startEra);
 
     this.bosses = GB.Bosses.createManager(this, {
       getFireworks: function () { return self.fireworks; },
@@ -149,15 +153,18 @@
       }
     });
 
-    this.world.buildWall('ny');
+    this.world.buildWall(startEra);
     this.eraBrickTotal = this.world.initialCount || 1;
-    UI.musicSet('classic');
+    UI.musicSet(this.rippedOpen ? 'wall' : 'classic');
 
     this.surgeBtn = UI.makeButton(this, 'surgebtn', 'SURGE', GEO.ox(175), 1852, 240, 68, function () { self.pressSurgeOrReserve(); }, 0x15803d);
     this.muteBtn = UI.makeButton(this, 'mutebtn', UI.audioMuted() ? 'MUTED' : 'AUDIO', GEO.CX, 1852, 220, 68, function () { self.toggleMute(); }, 0x162032);
     this.guideBtn = UI.makeButton(this, 'guidebtn', 'GUIDE', GEO.ox(905), 1852, 240, 68, function () { self.openGuide(); }, 0x162032);
 
-    this.skinEra('ny');
+    this.skinEra(startEra);
+    if (!GB.Assets.ready(GB.Assets.eraKeys(startEra))) {
+      this.waitArt(GB.Assets.eraKeys(startEra), function () { this.stage.applyEra(startEra, !this.rippedOpen); });
+    }
 
     this.aimBall = this.addBall(this.batX, GEO.BAT_Y - 170, 180, -CFG.ballSpeed, {});
     this.aimTimer = this.aimBall ? 2.0 : 0;
@@ -237,7 +244,7 @@
 
   PlayScene.prototype.resetRun = function () {
     if (GB._playScene === this) GB._playScene = null;
-    this.scene.restart({ calmMode: this.calmMode, unlimitedLives: !!this.unlimitedLives, blackoutMode: !!this.blackoutMode });
+    this.scene.restart({ calmMode: this.calmMode, unlimitedLives: !!this.unlimitedLives, blackoutMode: !!this.blackoutMode, mode: this.mode });
   };
 
   PlayScene.prototype.startChallengeBeat = function () {
@@ -323,13 +330,15 @@
     this.share = clamp(this.share + delta * mult, 0, 100);
   };
   PlayScene.prototype.nextEraId = function () {
-    var i = ORDER.indexOf(this.eraId);
-    return (i >= 0 && i < ORDER.length - 1) ? ORDER[i + 1] : null;
+    var list = this.mode.eras, i = list.indexOf(this.eraId);
+    return (i >= 0 && i < list.length - 1) ? list[i + 1] : null;
   };
   PlayScene.prototype.winGame = function () {
     if (this.ended) return;
-    this.ended = true; this.share = 100; this._pendingWin = true;
-    UI.clearedErasAdd('asia'); UI.blackoutUnlock();
+    this.ended = true; this._pendingWin = true;
+    UI.clearedErasAdd(this.eraId);
+    if (this.mode.unlockBlackout) { this.share = 100; UI.blackoutUnlock(); }
+    else this.share = ERAS[this.eraId].shareEnd;
     UI.audioPlay('win', this.eraId);
   };
   PlayScene.prototype.beatWon = function () { return !!this.pendingPick || !!(this.bosses && this.bosses.isDying()); };
@@ -348,15 +357,19 @@
     else if (!this.hasLiveRealBall()) this.spawnServeBall();
   };
   PlayScene.prototype.doEnd = function (win) {
-    if (this._endedScene || this.waitArt(['bg-' + (win ? 'asia' : this.eraId)], function () { this.doEnd(win); })) return;
+    var endEra = (win && this.mode.unlockBlackout) ? 'asia' : this.eraId;
+    if (this._endedScene || this.waitArt(['bg-' + endEra], function () { this.doEnd(win); })) return;
     this._endedScene = true;
-    if (win) { this.share = 100; UI.clearedErasAdd(this.eraId); UI.blackoutUnlock(); }
-    UI.bestSet(this.score);
+    if (win) {
+      UI.clearedErasAdd(this.eraId);
+      if (this.mode.unlockBlackout) { this.share = 100; UI.blackoutUnlock(); }
+    }
+    if (this.mode.postScore) UI.bestSet(this.score);
     UI.audioPlay(win ? 'win' : 'gameover', this.eraId);
     this.hud = null;
     GB._setLastState(this.buildState('EndScene'));
     this.scene.start('EndScene', {
-      win: win, era: this.eraId, score: this.score, share: Math.round(this.share * 10) / 10,
+      win: win, era: this.eraId, mode: this.mode, score: this.score, share: Math.round(this.share * 10) / 10,
       lives: this.lives, best: UI.bestGet(), bestCombo: this.bestCombo, bestVolley: this.bestVolley, grades: this.grades,
       cards: this.cards.map(function (c) { return { id: c.id, lvl: c.lvl }; }),
       calmMode: this.calmMode, unlimitedLives: !!this.unlimitedLives,
@@ -366,6 +379,7 @@
 
   PlayScene.prototype.switchEra = function (nextId) {
     var era = ERAS[nextId];
+    UI.reachedErasAdd(nextId);
     GB.Look.ensureEra(this, nextId);
     this.world.clearEnemies('chain');
     if (this.bosses) this.bosses.clear();

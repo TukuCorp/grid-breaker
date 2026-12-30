@@ -96,10 +96,62 @@
     });
   }
 
+  // ---------- 4. Era practice picker ----------
+  function openPractice(scene, reachedEras, onPick, onClose) {
+    var objects = [], items = [], DEPTH = 110, sel = 0, closed = false;
+    function cleanup() {
+      scene.events.off(SHUTDOWN, cleanup);
+      scene.input.keyboard.off('keydown', onKey);
+      destroyAll(objects);
+    }
+    function finish(fn, arg) { if (closed) return; closed = true; cleanup(); if (fn) fn(arg); }
+    function highlight() {
+      items.forEach(function (it, i) {
+        it.rect.setStrokeStyle(i === sel ? 6 : 4, i === sel ? 0xffd93d : 0xffffff, i === sel ? 1 : 0.85);
+      });
+    }
+    function onKey(e) {
+      if (e.repeat) return;
+      GB.Focus.eat(e);
+      if (e.code === 'Escape') { finish(onClose); return; }
+      if (e.code === 'ArrowUp' || e.code === 'KeyW') { sel = (sel + items.length - 1) % items.length; highlight(); }
+      else if (e.code === 'ArrowDown' || e.code === 'KeyS') { sel = (sel + 1) % items.length; highlight(); }
+      else if (e.code === 'Enter' || e.code === 'Space') items[sel].go();
+    }
+
+    makeRect(scene, objects, GEO.CX, 960, GEO.W, GEO.H, 0x090b12, 0.94, DEPTH).setInteractive();
+    makeText(scene, objects, 'prac_title', 'ERA PRACTICE', '#FFD93D', 5, GEO.CX, 220, DEPTH + 1);
+    makeText(scene, objects, 'prac_sub', 'PICK ANY ERA YOU HAVE REACHED', '#E2E8F0', 3, GEO.CX, 310, DEPTH + 1);
+
+    var n = reachedEras.length, rowH = 126, startY = 470;
+    reachedEras.forEach(function (eraId, idx) {
+      var era = GB.ERAS[eraId], y = startY + idx * rowH;
+      var label = GB.ERA_CODES[eraId] + ' - ' + era.name.toUpperCase();
+      var rect = makeRect(scene, objects, GEO.CX, y, 760, 96, 0x162032, 0.96, DEPTH + 2, 0xffffff, 4).setInteractive({ useHandCursor: true });
+      makeText(scene, objects, 'prac_' + eraId, label, '#FFFFFF', 3, GEO.CX, y, DEPTH + 3);
+      var go = function () { finish(onPick, eraId); };
+      rect.on(Phaser.Input.Events.POINTER_DOWN, go);
+      items.push({ rect: rect, go: go });
+    });
+
+    var backY = Math.max(startY + n * rowH + 64, 1460);
+    var backRect = makeRect(scene, objects, GEO.CX, backY, 360, 84, 0x334155, 1, DEPTH + 2, 0xffffff, 4).setInteractive({ useHandCursor: true });
+    makeText(scene, objects, 'prac_back', 'BACK', '#FFFFFF', 4, GEO.CX, backY, DEPTH + 3);
+    var closeIt = function () { finish(onClose); };
+    backRect.on(Phaser.Input.Events.POINTER_DOWN, closeIt);
+    items.push({ rect: backRect, go: closeIt });
+
+    makeText(scene, objects, 'prac_hint', GEO.LAND ? 'ARROWS AND ENTER TO PICK, ESC BACK' : 'TAP AN ERA OR BACK', '#BCBCBC', 2, GEO.CX, backY + 84, DEPTH + 1);
+    highlight();
+    scene.input.keyboard.on('keydown', onKey);
+    scene.events.once(SHUTDOWN, cleanup);
+  }
+
   GB.Overlays = {
     openGuide: openGuide,
     closeGuide: closeGuide,
     showToast: showToast,
-    drawBadges: drawBadges
+    drawBadges: drawBadges,
+    openPractice: openPractice
   };
 })();
