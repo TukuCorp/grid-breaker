@@ -12,7 +12,7 @@
 
 <a href="https://tukucorp.github.io/grid-breaker/gridbreaker/"><img src="docs/media/eras.gif" width="800" alt="Gameplay from all six eras, starting as plain Breakout and ending in the Asian coal belt"></a>
 
-<img src="docs/media/title.jpg" width="800" alt="Title screen: an ink-wash coal dragon facing wind, sun, water and lightning">
+<img src="docs/media/title.jpg" width="800" alt="Title screen: late-90s brick-breaker poster of a coal-brick dragon facing a chrome paddle, ball and clean-power capsules">
 
 </div>
 

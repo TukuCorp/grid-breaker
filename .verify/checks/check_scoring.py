@@ -119,14 +119,14 @@ CASES = {
   p.world.hitBrick(p.world.bricks.find(k => k.alive), 99, {ball: b, force: true, fromBlast: true, noDrop: true});
   const last = p.volley.last; p.endWave = () => {}; p.checkStageClear(); delete p.endWave;
   return [last > 0 && last !== 100 && p.volley.last === last && p.volley.mw === last + 100, JSON.stringify([last, p.volley])];""",
-"50 HERTZ pays for every change of brick, also by weapons": """
+"THREE-PHASE AC pays for every change of brick, also by weapons": """
   const p = fresh(); one(p); p.grantCard('hertz'); ['coal', 'oil', 'gas', 'gas', 'coal'].forEach(t => kill(p, t, {}));
   return [p.volley.mult === 4, JSON.stringify(p.volley)];""",
-"TWIN on CARBON CREDIT pays twice, not four times": """
+"MASS PRODUCTION on CARBON MARKET pays twice, not four times": """
   const p = fresh(); one(p); p.grantCard('carbon'); p.grantCard('twin'); p.onDropDodged(); p.onDropDodged();
   kill(p, 'coal', {}); p.fireCards('bank', {off: 1});
   return [p.volley.mult === 5, JSON.stringify([p.volley, p.cards])];""",
-"BATTERY PARK with TWIN never keeps more than it banked": """
+"HORNSDALE with MASS PRODUCTION never keeps more than it banked": """
   const p = fresh(); one(p); p.grantCard('battery', 3); p.grantCard('twin'); p.storedMw = 1000; p.resetVolley(); const a = p.volley.mw;
   p.resetVolley();
   return [a > 600 && a < 1000 && p.volley.mw === a, JSON.stringify([a, p.volley.mw])];""",
@@ -228,6 +228,15 @@ CASES = {
   ['coalexit','windfarm','peaker','twin'].forEach(id => p.grantCard(id)); const sixth = p.grantCard('hertz');
   const total = Object.keys(GB.CARDS).length;
   return [total === 21 && lvl === 3 && n === 1 && !again && sixth === false && p.cards.length === 5, JSON.stringify([total, lvl, n, again, sixth, p.cards.length])];""",
+"cards follow history: every card has a year and a story, none comes before its era, the era's own come most": """
+  const C = GB.CARDS, order = GB.ERA_ORDER, bare = Object.keys(C).filter(id => !C[id].year || !C[id].place || !C[id].story || order.indexOf(C[id].era) < 0);
+  const at = id => order.indexOf(C[id].era), seen = {}, early = [];
+  const ny = fresh('ny'); for (let i = 0; i < 200; i++) ny.drawOffers().forEach(o => { if (at(o.id) > 0) early.push(o.id); });
+  const vn = fresh('vietnam'); vn.grantCard('baseload');
+  for (let i = 0; i < 600; i++) vn.drawOffers().forEach(o => { seen[o.id] = (seen[o.id] || 0) + 1; if (at(o.id) > order.indexOf('vietnam')) early.push(o.id); });
+  const own = ['interlink', 'rooftop', 'coalexit'].map(id => seen[id] || 0), old = ['hertz', 'oilcrash', 'carbon'].map(id => seen[id] || 0);
+  const most = Math.min.apply(null, own) > Math.max.apply(null, old);
+  return [!bare.length && !early.length && most, JSON.stringify({bare, early: early.slice(0, 5), own, old})];""",
 "the demand is shown at the top in every era, wall and boss": """
   const miss = [];
   GB.ERA_ORDER.forEach(e => {

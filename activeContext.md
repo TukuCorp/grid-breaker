@@ -229,3 +229,29 @@ Owner brief (`afk-2026-12-30-2/grid-breaker.md`): one release command on `main` 
 - **T3 (`d597875`):** Added `.github/workflows/release-check.yml` (`push` + `pull_request`, `permissions: { contents: read }`, pinned runner/SHAs/runtime/packages). Verified green on `main` (run `52785987788`, `RELEASE_CHECK_OK` 777.4s) and red on `ci-break-test` (run `52786053073`, `RELEASE_CHECK_FAILED build-match`, branch deleted).
 - **T4 (`3df617e`):** Extracted `GB.PlayInput` (`playinput.js`, 150 lines) and `GB.PlayTest` (`playtest.js`, 152 lines) from `game.js` (863 -> 598 lines, capped at 650 in `build.py`). `check_same_look.py` 48/48 frames 0.000% diff; `release_check.py` green; live Pages verified.
 - **T5:** Added mode-as-data (`GB.MODES`, `GB.practiceMode`, `GB.resolveMode`), reached-era tracking, `ERA PRACTICE` button + picker overlay on `TitleScene`, and practice `EndScene`. Verified with `check_practice.py` (phone + desktop), `release_check.py`, `gridbreaker_sim.py`, and visual inspection of title/picker/end screenshots.
+
+
+## 2027-01-02 Owner feedback: poster art, cards that tell the history, a Vietnam that looks like Vietnam
+
+Owner: the title/README art reads as AI slop; keep the theme (clean power vs the coal dragon) but draw it like DX-Ball and the brick-breaker posters that came before. Power-up cards should tell the story of the power sector as the run moves through history. The Vietnam backdrop looks like Cambodian Khmer temples, not Vietnam.
+
+Findings:
+- Title (`docs/pilot/art/local/title*.png`, README `docs/media/title.jpg`) is a generic ink-wash dragon on rice paper. Nothing in it says "brick breaker".
+- Vietnam backdrop (`bg-vietnam*.png`) puts red-brick Cham towers (Po Klong Garai, Ninh Thuan) top left. They are in Vietnam, but to most players they read as Angkor. The rest of it works: the solar rows, salt fields, dragon fruit and basket boats.
+- The 24 cards in `cards.js` have a name, a rule and an icon, and nothing else. Offers are random, with no link to the era being played.
+
+### Plan
+- [x] F1 Poster art direction: late-90s DX-Ball chrome-and-space poster prompt in `docs/pilot/art/local/prompts/title*.txt` (coal-brick dragon, glossy rainbow bricks, chrome paddle, steel ball, 4 embossed clean-power capsules, chrome pylon; no logos or copied art)
+- [x] F2 Generate `title.png` (9:16) and `title-wide.png` (16:9) with `/banana` (Nano Banana 3, 0 credits), update `scenes.js` for bright lettering on dark space and `check_title_clear.py`, rebuild, and recapture `docs/media/title.jpg`
+- [x] F3 Vietnam backdrop: rewrite `bg-vietnam*.txt` for Ninh Binh (limestone karsts, paddies, sampan, buffalo + egret, 500 kV pylons, tube houses with rooftop solar, communal house) in Dong Ho woodblock on dark son mai lacquer; update `city.js` lamps/water; regenerate both sizes and recapture `docs/media/vietnam-wall.jpg` and `docs/media/eras.gif`
+- [x] F4 Card history: overhaul all 21 cards in `cards.js` into real power-sector milestones with year, place, and one-line story printed on the pick faces; document all 21 primary sources in `docs/gridbreaker-card-history.md`
+- [x] F5 Cards follow the timeline: assign `era` to every card so offers unlock in historical order and weight the current era's milestones (`NOW = 3`); verify pacing with `gridbreaker_sim.py` and `check_scoring.py`
+- [x] F6 Verify with `release_check.py`, `check_local_art.py`, `check_title_clear.py`, `check_scoring.py`, push to `main`, and verify live GitHub Pages with `shot.py`
+
+### Results
+- Art: 4 Nano Banana 3 images (`title.png`, `title-wide.png`, `bg-vietnam.png`, `bg-vietnam-wide.png`), 0 credits. `check_local_art.py` -> `LOCAL_ART_OK`; `check_title_clear.py` -> `TITLE_CLEAR_OK` (0.0% bright art behind all 6 title text boxes).
+- Cards: 21 milestones in `cards.js` with sources in `docs/gridbreaker-card-history.md`. First `release_check.py` caught `EDISON METER` in Era 1 speeding the bot run to 358s; moving `TRANSFORMER` (1886) into Era 1 and marking `EDISON METER` rare restored natural pacing (`win in 427s, 18 beats, 11 cards picked by touch`).
+- Checks: `check_scoring.py` -> `SCORING_OK`; `gridbreaker_sim.py` 3 seeds/layout -> all 6 finished (landscape median 9.8 min, portrait 10.8 min, every era median supplied/demand > 1.0x); `release_check.py` -> `RELEASE_CHECK_OK (587.1s)`.
+
+### Owner answers (21:04)
+1. Poster: late-90s DX-Ball look (pre-rendered chrome, space, glossy bricks). 2. Vietnam: move to Ninh Binh (karst, paddies, pylons), still Dong Ho woodblock on lacquer. 3. Cards: full overhaul. Each card becomes a real milestone, in era order. Card ids and rules stay the same so scoring and tests hold.

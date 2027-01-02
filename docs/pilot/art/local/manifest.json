@@ -5,14 +5,14 @@
       "w": 1080,
       "h": 1920,
       "alpha": false,
-      "note": "Portrait title, Chinese ink wash on warm rice paper, same brushwork/palette as the approved pilot title (used as style --ref). Colossal coal dragon: horned head about a third of the picture width looming over the renewables, thick splashed-ink coils running off the left edge and off the TOP edge at upper left; teal giant wind turbine, vermilion-gold sun with spear rays over blue solar panels, azurite hydro wave and lightning/pylon surge up from the right and bottom. Clash fills ~18-68% down; below 68% is plain paper with light mist (no bottom mini turbine/wave); top-right calm paper. Opaque RGB. Tries: 4 images (3 fresh + 1 --continue edit that added the coil leaving the top edge). Flow sparkle mark on plain paper bottom-right painted out 2026-12-22 at the owner's request."
+      "note": "Portrait title, replaced 2027-01-02: late-1990s PC shareware brick-breaker poster (DX-Ball / DX-Ball 2 era) on deep space purple-blue nebula. Glossy coal-brick dragon with glowing ember seams smashing through bevelled rainbow bricks, chrome capsule paddle with red glowing end caps, steel ball with electric light trail, four embossed power-up capsules (wind, sun, water, lightning), chrome power pylon. Top 22% clear dark space for title, subtitle and badges. Opaque RGB. 1 Flow image (Nano Banana 3), 0 credits."
     },
     {
       "name": "title-wide.png",
       "w": 1920,
       "h": 1080,
       "alpha": false,
-      "note": "Wide landscape title, same Chinese ink wash style/palette as title.png (used as --ref). Enormous coal dragon on the right with head about 30% of picture width, coils leaving the TOP edge at upper middle; giant teal turbine, vermilion-gold sun over solar panels, azurite wave and lightning/pylon at the same scale; left ~30-35% is paper and faint mist for lettering/buttons. Opaque RGB. Tries: 4 images (3 fresh + 1 --continue edit; the edit barely changed the layout). Weak: the clash runs down to ~87% of height on the right rather than stopping at 68%; ink specks sit around x 29-38% on the left."
+      "note": "Wide landscape title, replaced 2027-01-02: same late-1990s DX-Ball chrome-and-space poster style as title.png (used as --ref), newly composed for 1920x1080. Left 38% open dark space for title, badges and menu buttons; right 62% holds the coal-brick dragon, shattering bevelled rainbow bricks, chrome paddle with red end caps, steel ball, four embossed clean-power capsules and crackling chrome pylon. Opaque RGB. 1 Flow image (Nano Banana 3), 0 credits."
     },
     {
       "name": "bg-ny.png",
@@ -75,14 +75,14 @@
       "w": 1080,
       "h": 1920,
       "alpha": false,
-      "note": "Portrait backdrop, Ninh Thuan 2020 as a Dong Ho woodblock print over a dark son mai lacquer ground with gold leaf and eggshell inlay: bold black outlines, flat mineral red/ochre/indigo/green and pearly shell white. Top 20%: red-brick Cham towers on a hill under a gold-leaf sun and cloud curls. Middle 60%: very dark, calm lacquer field with sparse gold flecks and quiet indigo salt-grid lines (luma 45 +/- 50; centre 27 +/- 23). Bottom 20%: blue solar rows beside white salt fields with conical-hat farmers, dragon-fruit cactus rows, round basket boats on the indigo coast. Full-bleed. Opaque RGB. Tries: 1 image."
+      "note": "Portrait backdrop, replaced 2027-01-02: Ninh Binh, northern Vietnam (Trang An / Tam Coc), 2020, in Vietnamese Dong Ho woodblock print over a dark son mai lacquer ground with gold leaf and eggshell inlay. Top 20%: jungle-topped limestone karst peaks and gold crescent moon. Middle 60%: calm dark lacquer with subtle dark indigo karst silhouettes. Bottom 20%: flooded rice paddies, winding river with conical-hat rower in a sampan, water buffalo with white egret, 500 kV transmission pylons, narrow tube houses with blue rooftop solar panels and a Vietnamese communal house (dinh) with banyan tree. Opaque RGB. 1 Flow image (Nano Banana 3), 0 credits."
     },
     {
       "name": "bg-vietnam-wide.png",
       "w": 1920,
       "h": 1080,
       "alpha": false,
-      "note": "Wide landscape backdrop, same Dong Ho / son mai lacquer style and Ninh Thuan 2020 place as bg-vietnam.png (used as --ref), newly composed for 1920x1080, full-bleed. Cham towers on a hill at upper left, gold-leaf sun and Dong Ho cloud curls, indigo sea horizon, a large calm dark lacquer middle with gold flecks (luma 33 +/- 36; centre 26 +/- 22), and the busy bottom band of blue solar rows, white salt fields with conical-hat farmers, dragon-fruit cactus rows and round basket boats on the coast. Opaque RGB. Tries: 1 image."
+      "note": "Wide landscape backdrop, replaced 2027-01-02: same Dong Ho / son mai lacquer style and Ninh Binh 2020 place as bg-vietnam.png (used as --ref), newly composed for 1920x1080. Top 20%: jungle-topped limestone karsts and gold crescent moon. Middle 60%: calm dark lacquer with distant indigo karst silhouettes. Bottom 20%: wide panorama of 500 kV pylons, flooded rice paddies, winding river with sampan rower, water buffalo with egret, tube houses with blue rooftop solar and communal house (dinh) with banyan tree. Opaque RGB. 1 Flow image (Nano Banana 3), 0 credits."
     },
     {
       "name": "bg-asia.png",

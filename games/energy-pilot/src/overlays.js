@@ -58,7 +58,7 @@
     });
     makeRect(scene, objects, GEO.CX, y, cols * (cellW + 10) - 10, 60, 0x2f6bff, 1, DEPTH + 1, 0xffffff, 3);
     makeText(scene, objects, 'how_title', 'SCORE - MW X MULT', '#FFFFFF', 4, GEO.CX, y, DEPTH + 3);
-    ['BRICKS ADD MW - BALL HITS ADD MULT', 'THE BAT BANKS MW X MULT TOWARD DEMAND', 'MISS THE DEMAND OF AN ERA AND LOSE A LIFE', 'PICK A CARD AGAIN TO LEVEL IT UP'].forEach(function (line, i) {
+    ['BRICKS ADD MW - BALL HITS ADD MULT', 'THE BAT BANKS MW X MULT TOWARD DEMAND', 'MISS THE DEMAND OF AN ERA AND LOSE A LIFE', 'CARDS FOLLOW POWER HISTORY - PICK AGAIN TO LEVEL UP'].forEach(function (line, i) {
       makeText(scene, objects, 'how_' + i, line, '#E2E8F0', 3, GEO.CX, y + 62 + i * 44, DEPTH + 3);
     });
 

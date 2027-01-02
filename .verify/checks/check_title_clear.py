@@ -1,4 +1,4 @@
-"""Title, subtitle and best score must sit on clear paper: little dark ink of the title picture behind them."""
+"""Title, subtitle and best score must sit on clear dark space: little bright art behind the bright lettering."""
 import os, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -25,10 +25,10 @@ with sync_playwright() as p:
             assert x >= 0 and x + w <= 1, (name, key, x, w)
             box = im.crop((int(x * im.width), int(y * im.height), int((x + w) * im.width), int((y + h) * im.height)))
             px = box.tobytes()
-            dark = sum(v < 150 for v in px) / len(px)
-            print(f'{name} {key}: {dark:.1%} dark ink behind')
-            if dark > 0.02:
+            bright = sum(v > 105 for v in px) / len(px)
+            print(f'{name} {key}: {bright:.1%} bright art behind')
+            if bright > 0.02:
                 bad.append(f'{name} {key}')
     b.close()
-assert not bad, f'lettering over dark ink: {bad}'
+assert not bad, f'lettering over bright art: {bad}'
 print('TITLE_CLEAR_OK')

@@ -162,20 +162,19 @@
 
     this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x060812, 1).setDepth(0);
     var heroKey = hasTex(this, 'title') ? 'title' : (hasTex(this, 'bg-ny') ? 'bg-ny' : null);
-    // Ink-wash title: dark lettering on its paper, no fireworks. The wide picture keeps its left 38 percent clear.
-    var ink = GB.LOCAL_ART && GB.LOCAL_ART.used.indexOf(GEO.LAND ? 'title-wide' : 'title') >= 0;
-    var ux = function (x) { return (ink && GEO.LAND ? GEO.CX - GEO.VW * 0.31 : GEO.CX) + (x - 540); };
-    var C = ink ? { title: '#16110E', sub: '#A3201A', best: '#16110E', go: 0xa3201a, btn: 0x211a16, shadow: '#F3E9D2' }
-      : { title: '#FFD93D', sub: '#38E8FF', best: '#FFFFFF', go: 0x15803d, btn: 0x162032, shadow: '#000000' };
+    // 90s DX-Ball space poster: bright lettering on dark space, no title fireworks. Wide poster keeps its left 38 percent clear.
+    var poster = GB.LOCAL_ART && GB.LOCAL_ART.used.indexOf(GEO.LAND ? 'title-wide' : 'title') >= 0;
+    var ux = function (x) { return (poster && GEO.LAND ? GEO.CX - GEO.VW * 0.31 : GEO.CX) + (x - 540); };
+    var C = { title: '#FFD93D', sub: '#38E8FF', best: '#FFFFFF', go: 0xb3261e, btn: 0x162032, shadow: '#000000' };
     if (heroKey) coverImage(this, heroKey);
-    this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x050712, ink ? 0 : (heroKey === 'title' ? 0.14 : 0.45)).setDepth(2);
+    this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x050712, poster ? 0.08 : (heroKey === 'title' ? 0.14 : 0.45)).setDepth(2);
 
-    this.titleFw = GB.Fireworks && !ink ? GB.Fireworks.createEngine(this, { depth: 8, lightDepth: 3, calm: calm }) : null;
+    this.titleFw = GB.Fireworks && !poster ? GB.Fireworks.createEngine(this, { depth: 8, lightDepth: 3, calm: calm }) : null;
     this.fwCd = 0.2;
 
-    // Title, subtitle, best score, era badges. The portrait ink picture has the dragon's coil at top left, so they sit right of it.
-    var tx = ink && !GEO.LAND ? 700 : ux(540);
-    textImage(this, 'title', 'GRIDBREAKER', C.title, ink ? 9 : 7, tx, 152, C.shadow);
+    // Title, subtitle, best score, era badges. Top 22% (portrait) / left 38% (landscape) is open dark space.
+    var tx = ux(540);
+    textImage(this, 'title', 'GRIDBREAKER', C.title, poster ? 9 : 7, tx, 152, C.shadow);
     textImage(this, 'subtitle', 'CLEAN POWER FIREWORKS FEVER', C.sub, 3, tx, 242, C.shadow);
     textImage(this, 'best', 'BEST ' + bestGet(), C.best, 3, tx, 308, C.shadow);
     GB.Overlays.drawBadges(this, clearedErasGet(), tx, 384);

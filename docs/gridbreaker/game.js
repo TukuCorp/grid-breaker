@@ -1,4 +1,4 @@
-window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","title-wide":"art/title-wide.webp?v=18342e4640","bg-ny":"art/bg-ny.webp?v=fe85318785","bg-ny-wide":"art/bg-ny-wide.webp?v=28a8ef8d17","bg-niagara":"art/bg-niagara.webp?v=cacf1a1e09","bg-niagara-wide":"art/bg-niagara-wide.webp?v=7b08e6a8cc","bg-denmark":"art/bg-denmark.webp?v=bb937f30bb","bg-denmark-wide":"art/bg-denmark-wide.webp?v=f3f82beeeb","bg-europe":"art/bg-europe.webp?v=180147cd51","bg-europe-wide":"art/bg-europe-wide.webp?v=c09c4d6424","bg-vietnam":"art/bg-vietnam.webp?v=912ca96a3c","bg-vietnam-wide":"art/bg-vietnam-wide.webp?v=3e782f8655","bg-asia":"art/bg-asia.webp?v=39a9b23e33","bg-asia-wide":"art/bg-asia-wide.webp?v=ed258e9bae","boss-baron":"art/boss-baron.webp?v=8813ea7727","boss-sturgeon":"art/boss-sturgeon.webp?v=d86e7eaf15","boss-kraken":"art/boss-kraken.webp?v=c099d56e30","boss-hydra":"art/boss-hydra.webp?v=1dce509cad","boss-junk":"art/boss-junk.webp?v=bd12b6ac60","boss-dragon":"art/boss-dragon.webp?v=537c567d17","weapons":"art/weapons.webp?v=afa76a3c43","bricks":"art/bricks.webp?v=6122d02f43","music-boss":"art/music-boss.mp3?v=7d5ef24124","music-drive":"art/music-drive.mp3?v=cb0632d8e1","music-finale":"art/music-finale.mp3?v=2291eeb7ed"};window.GB.ATLAS={"weapons":{"frames":{"rocket":{"frame":{"x":0,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"rocket-big":{"frame":{"x":171,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"lance":{"frame":{"x":341,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"tornado":{"frame":{"x":512,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"wave":{"frame":{"x":683,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"plasma":{"frame":{"x":853,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"vent":{"frame":{"x":0,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"bolt":{"frame":{"x":171,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"battery":{"frame":{"x":341,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"cannon-left":{"frame":{"x":512,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"cannon-right":{"frame":{"x":683,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"shell-peony":{"frame":{"x":853,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"shell-willow":{"frame":{"x":0,"y":385,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"shell-ring":{"frame":{"x":171,"y":385,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"shell-crackle":{"frame":{"x":341,"y":385,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"shell-comet":{"frame":{"x":512,"y":385,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}}},"animations":{"weapons":["rocket","rocket-big","lance","tornado","wave","plasma","vent","bolt","battery","cannon-left","cannon-right","shell-peony","shell-willow","shell-ring","shell-crackle","shell-comet"]},"meta":{"image":"weapons.png","format":"RGBA8888","size":{"w":1024,"h":578},"scale":"1","fps":12}},"bricks":{"frames":{"coal":{"frame":{"x":0,"y":0,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"coal-cracked":{"frame":{"x":192,"y":0,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"coal-broken":{"frame":{"x":384,"y":0,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"gas":{"frame":{"x":576,"y":0,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"oil":{"frame":{"x":0,"y":96,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"furnace":{"frame":{"x":192,"y":96,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"locked":{"frame":{"x":384,"y":96,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"gold":{"frame":{"x":576,"y":96,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}}},"animations":{"bricks":["coal","coal-cracked","coal-broken","gas","oil","furnace","locked","gold"]},"meta":{"image":"bricks.png","format":"RGBA8888","size":{"w":768,"h":288},"scale":"1","fps":8}}};window.GB.LOCAL_ART={"used":["title","title-wide","bg-ny","bg-ny-wide","bg-niagara","bg-niagara-wide","bg-denmark","bg-denmark-wide","bg-europe","bg-europe-wide","bg-vietnam","bg-vietnam-wide","bg-asia","bg-asia-wide","boss-baron","boss-sturgeon","boss-kraken","boss-hydra","boss-junk","boss-dragon"],"weak":{"baron":[0.5006,0.6112],"sturgeon":[0.556,0.7582],"kraken":[0.4961,0.4201],"hydra":[0.4882,0.6777],"junk":[0.4936,0.7804],"dragon":[0.5114,0.6498]}};
+window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=e0aa11b4fc","title-wide":"art/title-wide.webp?v=17058c867c","bg-ny":"art/bg-ny.webp?v=fe85318785","bg-ny-wide":"art/bg-ny-wide.webp?v=28a8ef8d17","bg-niagara":"art/bg-niagara.webp?v=cacf1a1e09","bg-niagara-wide":"art/bg-niagara-wide.webp?v=7b08e6a8cc","bg-denmark":"art/bg-denmark.webp?v=bb937f30bb","bg-denmark-wide":"art/bg-denmark-wide.webp?v=f3f82beeeb","bg-europe":"art/bg-europe.webp?v=180147cd51","bg-europe-wide":"art/bg-europe-wide.webp?v=c09c4d6424","bg-vietnam":"art/bg-vietnam.webp?v=bd8f2fd74b","bg-vietnam-wide":"art/bg-vietnam-wide.webp?v=9a50995287","bg-asia":"art/bg-asia.webp?v=39a9b23e33","bg-asia-wide":"art/bg-asia-wide.webp?v=ed258e9bae","boss-baron":"art/boss-baron.webp?v=8813ea7727","boss-sturgeon":"art/boss-sturgeon.webp?v=d86e7eaf15","boss-kraken":"art/boss-kraken.webp?v=c099d56e30","boss-hydra":"art/boss-hydra.webp?v=1dce509cad","boss-junk":"art/boss-junk.webp?v=bd12b6ac60","boss-dragon":"art/boss-dragon.webp?v=537c567d17","weapons":"art/weapons.webp?v=afa76a3c43","bricks":"art/bricks.webp?v=6122d02f43","music-boss":"art/music-boss.mp3?v=7d5ef24124","music-drive":"art/music-drive.mp3?v=cb0632d8e1","music-finale":"art/music-finale.mp3?v=2291eeb7ed"};window.GB.ATLAS={"weapons":{"frames":{"rocket":{"frame":{"x":0,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"rocket-big":{"frame":{"x":171,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"lance":{"frame":{"x":341,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"tornado":{"frame":{"x":512,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"wave":{"frame":{"x":683,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"plasma":{"frame":{"x":853,"y":0,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"vent":{"frame":{"x":0,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"bolt":{"frame":{"x":171,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"battery":{"frame":{"x":341,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"cannon-left":{"frame":{"x":512,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"cannon-right":{"frame":{"x":683,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"shell-peony":{"frame":{"x":853,"y":193,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"shell-willow":{"frame":{"x":0,"y":385,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"shell-ring":{"frame":{"x":171,"y":385,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"shell-crackle":{"frame":{"x":341,"y":385,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}},"shell-comet":{"frame":{"x":512,"y":385,"w":171,"h":193},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":171,"h":193},"sourceSize":{"w":171,"h":193}}},"animations":{"weapons":["rocket","rocket-big","lance","tornado","wave","plasma","vent","bolt","battery","cannon-left","cannon-right","shell-peony","shell-willow","shell-ring","shell-crackle","shell-comet"]},"meta":{"image":"weapons.png","format":"RGBA8888","size":{"w":1024,"h":578},"scale":"1","fps":12}},"bricks":{"frames":{"coal":{"frame":{"x":0,"y":0,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"coal-cracked":{"frame":{"x":192,"y":0,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"coal-broken":{"frame":{"x":384,"y":0,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"gas":{"frame":{"x":576,"y":0,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"oil":{"frame":{"x":0,"y":96,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"furnace":{"frame":{"x":192,"y":96,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"locked":{"frame":{"x":384,"y":96,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}},"gold":{"frame":{"x":576,"y":96,"w":192,"h":96},"rotated":false,"trimmed":false,"spriteSourceSize":{"x":0,"y":0,"w":192,"h":96},"sourceSize":{"w":192,"h":96}}},"animations":{"bricks":["coal","coal-cracked","coal-broken","gas","oil","furnace","locked","gold"]},"meta":{"image":"bricks.png","format":"RGBA8888","size":{"w":768,"h":288},"scale":"1","fps":8}}};window.GB.LOCAL_ART={"used":["title","title-wide","bg-ny","bg-ny-wide","bg-niagara","bg-niagara-wide","bg-denmark","bg-denmark-wide","bg-europe","bg-europe-wide","bg-vietnam","bg-vietnam-wide","bg-asia","bg-asia-wide","boss-baron","boss-sturgeon","boss-kraken","boss-hydra","boss-junk","boss-dragon"],"weak":{"baron":[0.5006,0.6112],"sturgeon":[0.556,0.7582],"kraken":[0.4961,0.4201],"hydra":[0.4882,0.6777],"junk":[0.4936,0.7804],"dragon":[0.5114,0.6498]}};
 // === config.js ===
 // Gridbreaker shared configuration, geometry, era data, drops, weapons, fusions, bosses, challenges.
 // Exact 4x scale of 270x480 logical units -> 1080x1920 px.
@@ -2267,7 +2267,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     niagara: { glow: '#FFD98A', lamps: [[0.655, 0.835, 0.07], [0.7, 0.84, 0.07], [0.75, 0.845, 0.07], [0.8, 0.85, 0.07], [0.86, 0.85, 0.08], [0.9, 0.62, 0.08], [0.83, 0.62, 0.07], [0.64, 0.66, 0.06], [0.16, 0.62, 0.08], [0.08, 0.52, 0.08], [0.5, 0.18, 0.3]], water: [[0.16, 0.08, 0.89, 0.29, 1], [0.3, 0.74, 0.62, 1.0, 0]], mist: [0.18, 0.4, 0.14] },
     denmark: { glow: '#FFE0A0', lamps: [[0.858, 0.57, 0.07], [0.92, 0.585, 0.06], [0.177, 0.57, 0.04], [0.237, 0.57, 0.04], [0.295, 0.57, 0.04], [0.345, 0.57, 0.04], [0.395, 0.57, 0.04], [0.44, 0.57, 0.04], [0.48, 0.57, 0.04], [0.565, 0.57, 0.04], [0.645, 0.57, 0.04], [0.55, 0.22, 0.3]], water: [[0.0, 0.59, 1.0, 0.8, 0], [0, 0, 0, 0, 0]], mist: [0.4, 0.62, 0.08] },
     europe: { glow: '#FFC24A', lamps: [[0.05, 0.775, 0.07], [0.16, 0.775, 0.07], [0.27, 0.775, 0.07], [0.35, 0.775, 0.07], [0.27, 0.34, 0.14], [0.79, 0.27, 0.07], [0.85, 0.31, 0.08], [0.915, 0.27, 0.07], [0.828, 0.61, 0.16], [0.75, 0.86, 0.2]], water: [[0.4, 0.36, 1.0, 0.66, 0], [0, 0, 0, 0, 0]], mist: [0.3, 0.6, 0.05] },
-    vietnam: { glow: '#FFC83D', lamps: [[0.16, 0.24, 0.14], [0.075, 0.28, 0.08], [0.255, 0.28, 0.08], [0.65, 0.07, 0.12], [0.15, 0.76, 0.08], [0.08, 0.9, 0.14], [0.22, 0.86, 0.12], [0.45, 0.88, 0.16], [0.7, 0.86, 0.16], [0.86, 0.92, 0.12]], water: [[0.3, 0.33, 1.0, 0.41, 0], [0.76, 0.86, 1.0, 1.0, 0]], mist: [0.4, 0.75, 0.05] },
+    vietnam: { glow: '#FFC83D', lamps: [[0.88, 0.81, 0.14], [0.71, 0.78, 0.10], [0.65, 0.78, 0.10], [0.93, 0.75, 0.10], [0.59, 0.10, 0.14], [0.12, 0.77, 0.12], [0.32, 0.78, 0.10], [0.45, 0.88, 0.14], [0.62, 0.90, 0.14]], water: [[0.12, 0.82, 0.62, 1.0, 0], [0, 0, 0, 0, 0]], mist: [0.40, 0.68, 0.08] },
     asia: { glow: '#FF9A45', lamps: [[0.145, 0.8, 0.07], [0.165, 0.83, 0.07], [0.38, 0.76, 0.07], [0.9, 0.69, 0.07], [0.29, 0.21, 0.07], [0.13, 0.21, 0.08], [0.52, 0.28, 0.07], [0.82, 0.78, 0.1], [0.68, 0.87, 0.12], [0.31, 0.88, 0.1], [0.5, 0.1, 0.25]], water: [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], mist: [0.12, 0.8, 0.30] }
   };
   var TALL = {
@@ -2275,7 +2275,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     niagara: { glow: '#FFD98A', lamps: [[0.45, 0.82, 0.1], [0.53, 0.82, 0.1], [0.61, 0.825, 0.1], [0.7, 0.83, 0.1], [0.8, 0.83, 0.12], [0.92, 0.64, 0.1], [0.78, 0.67, 0.1], [0.65, 0.69, 0.09], [0.5, 0.18, 0.4]], water: [[0.2, 0.07, 0.92, 0.31, 1], [0.15, 0.78, 0.75, 1.0, 0]], mist: [0.15, 0.36, 0.14] },
     denmark: { glow: '#FFE0A0', lamps: [[0.13, 0.49, 0.1], [0.22, 0.495, 0.08], [0.41, 0.49, 0.06], [0.5, 0.49, 0.06], [0.585, 0.49, 0.06], [0.68, 0.49, 0.06], [0.79, 0.49, 0.06], [0.92, 0.49, 0.06], [0.62, 0.27, 0.4]], water: [[0.0, 0.51, 1.0, 0.72, 0], [0, 0, 0, 0, 0]], mist: [0.35, 0.55, 0.08] },
     europe: { glow: '#FFC24A', lamps: [[0.08, 0.653, 0.1], [0.24, 0.653, 0.1], [0.42, 0.653, 0.1], [0.6, 0.653, 0.1], [0.6, 0.25, 0.2], [0.76, 0.34, 0.1], [0.84, 0.36, 0.1], [0.93, 0.34, 0.1], [0.72, 0.72, 0.2], [0.5, 0.88, 0.4]], water: [[0.45, 0.32, 1.0, 0.45, 0], [0, 0, 0, 0, 0]], mist: [0.25, 0.5, 0.05] },
-    vietnam: { glow: '#FFC83D', lamps: [[0.33, 0.17, 0.22], [0.13, 0.22, 0.14], [0.52, 0.23, 0.14], [0.78, 0.07, 0.18], [0.28, 0.715, 0.1], [0.12, 0.79, 0.2], [0.4, 0.77, 0.18], [0.75, 0.79, 0.24], [0.3, 0.88, 0.26], [0.75, 0.93, 0.2]], water: [[0.6, 0.25, 1.0, 0.3, 0], [0.4, 0.9, 1.0, 1.0, 0]], mist: [0.35, 0.65, 0.05] },
+    vietnam: { glow: '#FFC83D', lamps: [[0.86, 0.85, 0.18], [0.66, 0.83, 0.14], [0.58, 0.83, 0.14], [0.92, 0.80, 0.14], [0.62, 0.07, 0.18], [0.10, 0.83, 0.14], [0.32, 0.83, 0.12], [0.32, 0.92, 0.18], [0.65, 0.94, 0.18]], water: [[0.0, 0.84, 0.66, 1.0, 0], [0, 0, 0, 0, 0]], mist: [0.42, 0.66, 0.08] },
     asia: { glow: '#FF9A45', lamps: [[0.28, 0.71, 0.12], [0.35, 0.77, 0.1], [0.93, 0.7, 0.12], [0.22, 0.23, 0.12], [0.33, 0.23, 0.1], [0.67, 0.2, 0.1], [0.74, 0.85, 0.16], [0.6, 0.94, 0.18], [0.15, 0.85, 0.16], [0.6, 0.08, 0.3]], water: [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], mist: [0.12, 0.75, 0.30] }
   };
   var PLACES = GEO.LAND ? WIDE : TALL;
@@ -4401,7 +4401,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     });
     makeRect(scene, objects, GEO.CX, y, cols * (cellW + 10) - 10, 60, 0x2f6bff, 1, DEPTH + 1, 0xffffff, 3);
     makeText(scene, objects, 'how_title', 'SCORE - MW X MULT', '#FFFFFF', 4, GEO.CX, y, DEPTH + 3);
-    ['BRICKS ADD MW - BALL HITS ADD MULT', 'THE BAT BANKS MW X MULT TOWARD DEMAND', 'MISS THE DEMAND OF AN ERA AND LOSE A LIFE', 'PICK A CARD AGAIN TO LEVEL IT UP'].forEach(function (line, i) {
+    ['BRICKS ADD MW - BALL HITS ADD MULT', 'THE BAT BANKS MW X MULT TOWARD DEMAND', 'MISS THE DEMAND OF AN ERA AND LOSE A LIFE', 'CARDS FOLLOW POWER HISTORY - PICK AGAIN TO LEVEL UP'].forEach(function (line, i) {
       makeText(scene, objects, 'how_' + i, line, '#E2E8F0', 3, GEO.CX, y + 62 + i * 44, DEPTH + 3);
     });
 
@@ -5243,20 +5243,19 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
 
     this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x060812, 1).setDepth(0);
     var heroKey = hasTex(this, 'title') ? 'title' : (hasTex(this, 'bg-ny') ? 'bg-ny' : null);
-    // Ink-wash title: dark lettering on its paper, no fireworks. The wide picture keeps its left 38 percent clear.
-    var ink = GB.LOCAL_ART && GB.LOCAL_ART.used.indexOf(GEO.LAND ? 'title-wide' : 'title') >= 0;
-    var ux = function (x) { return (ink && GEO.LAND ? GEO.CX - GEO.VW * 0.31 : GEO.CX) + (x - 540); };
-    var C = ink ? { title: '#16110E', sub: '#A3201A', best: '#16110E', go: 0xa3201a, btn: 0x211a16, shadow: '#F3E9D2' }
-      : { title: '#FFD93D', sub: '#38E8FF', best: '#FFFFFF', go: 0x15803d, btn: 0x162032, shadow: '#000000' };
+    // 90s DX-Ball space poster: bright lettering on dark space, no title fireworks. Wide poster keeps its left 38 percent clear.
+    var poster = GB.LOCAL_ART && GB.LOCAL_ART.used.indexOf(GEO.LAND ? 'title-wide' : 'title') >= 0;
+    var ux = function (x) { return (poster && GEO.LAND ? GEO.CX - GEO.VW * 0.31 : GEO.CX) + (x - 540); };
+    var C = { title: '#FFD93D', sub: '#38E8FF', best: '#FFFFFF', go: 0xb3261e, btn: 0x162032, shadow: '#000000' };
     if (heroKey) coverImage(this, heroKey);
-    this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x050712, ink ? 0 : (heroKey === 'title' ? 0.14 : 0.45)).setDepth(2);
+    this.add.rectangle(GEO.CX, 960, GEO.W, GEO.H, 0x050712, poster ? 0.08 : (heroKey === 'title' ? 0.14 : 0.45)).setDepth(2);
 
-    this.titleFw = GB.Fireworks && !ink ? GB.Fireworks.createEngine(this, { depth: 8, lightDepth: 3, calm: calm }) : null;
+    this.titleFw = GB.Fireworks && !poster ? GB.Fireworks.createEngine(this, { depth: 8, lightDepth: 3, calm: calm }) : null;
     this.fwCd = 0.2;
 
-    // Title, subtitle, best score, era badges. The portrait ink picture has the dragon's coil at top left, so they sit right of it.
-    var tx = ink && !GEO.LAND ? 700 : ux(540);
-    textImage(this, 'title', 'GRIDBREAKER', C.title, ink ? 9 : 7, tx, 152, C.shadow);
+    // Title, subtitle, best score, era badges. Top 22% (portrait) / left 38% (landscape) is open dark space.
+    var tx = ux(540);
+    textImage(this, 'title', 'GRIDBREAKER', C.title, poster ? 9 : 7, tx, 152, C.shadow);
     textImage(this, 'subtitle', 'CLEAN POWER FIREWORKS FEVER', C.sub, 3, tx, 242, C.shadow);
     textImage(this, 'best', 'BEST ' + bestGet(), C.best, 3, tx, 308, C.shadow);
     GB.Overlays.drawBadges(this, clearedErasGet(), tx, 384);
@@ -5697,49 +5696,72 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
 
   // kind: mw (blue), mult (red), times (gold), tool (green). n: the number at level 1, 2, 3.
   // on.<event>(volley, n, info, card, scene): start, brick, boss, wall, dodge, bank. Icons are paths on a 100 x 100 field.
+  // Each card is a real milestone of the power sector: era is the first era it is offered in, year/place/story go on its face.
+  // Sources for every story: docs/gridbreaker-card-history.md.
   GB.CARDS = {
-    baseload:  { name: 'BASELOAD', kind: 'mw', n: [60, 120, 220], text: 'Every volley starts with +# MW', icon: 'M12 86V40l22 14V40l22 14V40l20 12V12h14v74z',
+    baseload:  { name: 'PEARL STREET', kind: 'mw', n: [60, 120, 220], text: 'Every volley starts with +# MW', icon: 'M12 86V40l22 14V40l22 14V40l20 12V12h14v74z',
+      era: 'ny', year: '1882', place: 'New York', story: 'Edison\'s first central station starts up and lights 400 lamps for 82 customers.',
       on: { start: function (v, n) { v.mw += n; } } },
-    gasbridge: { name: 'GAS BRIDGE', kind: 'mw', n: [30, 60, 100], text: 'Gas bricks give +# MW', icon: 'M52 6c18 20 30 34 30 54a32 32 0 0 1-64 0c0-12 6-22 14-30 2 10 8 13 10 13s-2-19 10-37z',
+    gasbridge: { name: 'GASLIGHT', kind: 'mw', n: [30, 60, 100], text: 'Gas bricks give +# MW', era: 'ny', year: '1882', place: 'New York',
+      story: 'Gas still lights the city, so Edison prices his lamps to match the gas bill.', icon: 'M52 6c18 20 30 34 30 54a32 32 0 0 1-64 0c0-12 6-22 14-30 2 10 8 13 10 13s-2-19 10-37z',
       on: { brick: function (v, n, i) { if (i.type === 'gas') v.mw += n; } } },
-    battery:   { name: 'BATTERY PARK', kind: 'mw', n: [30, 45, 60], text: 'Keep #% of the MW you just banked', icon: 'M12 26h64v14h10v20H76v14H12z M50 30L32 54h12l-4 16 20-24H48z',
+    battery:   { name: 'HORNSDALE', kind: 'mw', n: [30, 45, 60], era: 'europe', year: '2017', place: 'South Australia',
+      story: '100 MW of lithium-ion cells, the biggest battery in the world when it switches on.', text: 'Keep #% of the MW you just banked', icon: 'M12 26h64v14h10v20H76v14H12z M50 30L32 54h12l-4 16 20-24H48z',
       on: { start: function (v, n, i, c, s) { if (v.left == null) v.left = s.storedMw; var k = Math.round(v.left * n / 100); v.left -= k; v.mw += k; } } },
-    coalexit:  { name: 'COAL EXIT', kind: 'mult', n: [2, 3, 5], text: 'Coal bricks give +# MULT', icon: 'M50 14l30 17 4 32-26 23-36-4-10-32z M20 88L12 80 80 12l8 8z',
+    coalexit:  { name: 'JUST TRANSITION', kind: 'mult', n: [2, 3, 5], era: 'vietnam', year: '2022', place: 'Vietnam',
+      story: 'Rich countries and banks pledge US$15.5 billion to move Vietnam off coal sooner.', text: 'Coal bricks give +# MULT', icon: 'M50 14l30 17 4 32-26 23-36-4-10-32z M20 88L12 80 80 12l8 8z',
       on: { brick: function (v, n, i) { if (i.type === 'coal') v.mult += n; } } },
-    oilcrash:  { name: 'OIL CRASH', kind: 'mult', n: [2, 3, 5], text: 'Oil bricks give +# MULT', icon: 'M24 12h52v10h-4v18h4v10h-4v26h4v10H24V76h4V50h-4V40h4V22h-4z M50 44c7 9 11 13 11 19a11 11 0 0 1-22 0c0-6 4-10 11-19z',
+    oilcrash:  { name: 'OIL SHOCK', kind: 'mult', n: [2, 3, 5], era: 'denmark', year: '1973', place: 'Denmark',
+      story: 'The oil price quadruples. Denmark bans Sunday driving and starts looking at the wind.', text: 'Oil bricks give +# MULT', icon: 'M24 12h52v10h-4v18h4v10h-4v26h4v10H24V76h4V50h-4V40h4V22h-4z M50 44c7 9 11 13 11 19a11 11 0 0 1-22 0c0-6 4-10 11-19z',
       on: { brick: function (v, n, i) { if (i.type === 'oil') v.mult += n; } } },
-    windfarm:  { name: 'WIND FARM', kind: 'mult', n: [1, 2, 3], text: 'Each bounce off a side wall gives +# MULT, up to 8 a volley', icon: 'M46 52h8l5 42H41z M50 44l-7-38h12z M54 50l34 16-7 11-29-20z M46 50L12 66l7 11 29-20z',
+    windfarm:  { name: 'VINDEBY', kind: 'mult', n: [1, 2, 3], era: 'denmark', year: '1991', place: 'Lolland',
+      story: 'Eleven 450 kW turbines stand in the sea: the world\'s first offshore wind farm.', text: 'Each bounce off a side wall gives +# MULT, up to 8 a volley', icon: 'M46 52h8l5 42H41z M50 44l-7-38h12z M54 50l34 16-7 11-29-20z M46 50L12 66l7 11 29-20z',
       on: { wall: function (v, n) { v.mult += n; } } },
-    hertz:     { name: '50 HERTZ', kind: 'mult', n: [1, 2, 3], text: 'A brick of a different kind than the last one gives +# MULT', icon: 'M4 54C12 2 28 2 38 46s16 44 24 2 18-34 34 4l-10 5c-8-18-10-16-14 2-10 50-34 48-44 2-6-28-10-26-14-4z',
+    hertz:     { name: 'THREE-PHASE AC', kind: 'mult', n: [1, 2, 3], era: 'niagara', year: '1891', place: 'Lauffen to Frankfurt',
+      story: 'Alternating current crosses 175 km of countryside. Direct current cannot follow.', text: 'A brick of a different kind than the last one gives +# MULT', icon: 'M4 54C12 2 28 2 38 46s16 44 24 2 18-34 34 4l-10 5c-8-18-10-16-14 2-10 50-34 48-44 2-6-28-10-26-14-4z',
       on: { brick: function (v, n, i) { if (i.changed && v.lastType) v.mult += n; } } },
-    rooftop:   { name: 'ROOFTOP SOLAR', kind: 'mult', n: [1, 2, 3], text: 'Bricks broken by weapons give +# MULT', icon: 'M50 10L94 50H82v38H18V50H6z M32 52v24h36V52z M47 52h5v24h-5z M32 61h36v5H32z',
+    rooftop:   { name: 'ROOFTOP SOLAR', kind: 'mult', n: [1, 2, 3], era: 'vietnam', year: '2020', place: 'Vietnam',
+      story: 'About 100,000 roofs add 9 GW of solar in a single year.', text: 'Bricks broken by weapons give +# MULT', icon: 'M50 10L94 50H82v38H18V50H6z M32 52v24h36V52z M47 52h5v24h-5z M32 61h36v5H32z',
       on: { brick: function (v, n, i) { if (!i.ball) v.mult += n; } } },
-    phaseout:  { name: 'EARLY PHASE-OUT', kind: 'mult', n: [2, 4, 6], text: 'Ball hits on a boss give +# MULT', icon: 'M50 6a44 44 0 1 1 0 88a44 44 0 1 1 0-88z M50 18a32 32 0 1 0 0 64a32 32 0 1 0 0-64z M46 0h8v34h-8z M46 66h8v34h-8z M0 46h34v8H0z M66 46h34v8H66z',
+    phaseout:  { name: 'LAST COAL PLANT', kind: 'mult', n: [2, 4, 6], era: 'asia', year: '2024', place: 'Ratcliffe, England',
+      story: 'Britain shuts its last coal plant, 142 years after Edison\'s first one in London.', text: 'Ball hits on a boss give +# MULT', icon: 'M50 6a44 44 0 1 1 0 88a44 44 0 1 1 0-88z M50 18a32 32 0 1 0 0 64a32 32 0 1 0 0-64z M46 0h8v34h-8z M46 66h8v34h-8z M0 46h34v8H0z M66 46h34v8H66z',
       on: { boss: function (v, n, i) { if (i.ball) v.mult += n; } } },
-    greendeal: { name: 'GREEN DEAL', kind: 'mult', n: [1, 2, 3], text: '+# MULT for every green drop caught in this era', icon: 'M14 88C6 40 40 12 90 10c2 48-18 76-58 70l-8 12z M30 72C40 54 52 42 70 30 50 38 36 50 24 68z',
+    greendeal: { name: 'GREEN DEAL', kind: 'mult', n: [1, 2, 3], era: 'europe', year: '2019', place: 'Brussels',
+      story: 'The EU sets itself a goal: no net greenhouse gas emissions by 2050.', text: '+# MULT for every green drop caught in this era', icon: 'M14 88C6 40 40 12 90 10c2 48-18 76-58 70l-8 12z M30 72C40 54 52 42 70 30 50 38 36 50 24 68z',
       on: { bank: function (v, n, i, c, s) { v.mult += n * s.eraCatches; } } },
-    carbon:    { name: 'CARBON CREDIT', kind: 'mult', n: [1, 2, 3], text: 'Every red drop you dodge gives +# MULT for good', icon: 'M50 6l36 12v28c0 24-16 38-36 48C30 84 14 70 14 46V18z M44 62L30 48l-7 8 21 21 34-36-8-7z',
+    carbon:    { name: 'CARBON MARKET', kind: 'mult', n: [1, 2, 3], era: 'europe', year: '2005', place: 'European Union',
+      story: 'Power plants and factories must now buy a permit for every tonne of CO2 they emit.', text: 'Every red drop you dodge gives +# MULT for good', icon: 'M50 6l36 12v28c0 24-16 38-36 48C30 84 14 70 14 46V18z M44 62L30 48l-7 8 21 21 34-36-8-7z',
       on: { dodge: function (v, n, i, c) { c.kept = (c.kept || 0) + n; }, bank: function (v, n, i, c) { v.mult += c.kept || 0; } } },
-    interlink: { name: 'INTERCONNECTOR', kind: 'mult', n: [2, 4, 6], text: '+# MULT for every ball in play', icon: 'M22 34a16 16 0 1 1 0 32a16 16 0 1 1 0-32z M78 34a16 16 0 1 1 0 32a16 16 0 1 1 0-32z M36 45h28v10H36z M50 8a11 11 0 1 1 0 22a11 11 0 1 1 0-22z M46 28h8v44h-8z M50 70a11 11 0 1 1 0 22a11 11 0 1 1 0-22z',
+    interlink: { name: '500 KV LINE', kind: 'mult', n: [2, 4, 6], era: 'vietnam', year: '1994', place: 'Vietnam',
+      story: '1,487 km of wire join the north and the south into one grid.', text: '+# MULT for every ball in play', icon: 'M22 34a16 16 0 1 1 0 32a16 16 0 1 1 0-32z M78 34a16 16 0 1 1 0 32a16 16 0 1 1 0-32z M36 45h28v10H36z M50 8a11 11 0 1 1 0 22a11 11 0 1 1 0-22z M46 28h8v44h-8z M50 70a11 11 0 1 1 0 22a11 11 0 1 1 0-22z',
       on: { bank: function (v, n, i, c, s) { v.mult += n * s.balls.filter(function (b) { return !b.dead && !b.beam; }).length; } } },
-    peaker:    { name: 'PEAKER PLANT', kind: 'mult', n: [3, 5, 8], text: 'The last hit of a volley pays # times', icon: 'M8 88V64h18v24z M34 88V44h18v44z M60 88V8h30v80z', rare: true,
+    peaker:    { name: 'PEAKER PLANT', kind: 'mult', n: [3, 5, 8], era: 'niagara', year: '1939', place: 'Neuchatel',
+      story: 'The first gas turbine built for a power company: 4 MW, ready for the evening peak.', text: 'The last hit of a volley pays # times', icon: 'M8 88V64h18v24z M34 88V44h18v44z M60 88V8h30v80z', rare: true,
       on: { bank: function (v, n) { if (v.last) { v.mw += v.last * (n - 1); v.mult += n - 1; } } } },
-    nightshift:{ name: 'THIRD SHIFT', kind: 'times', n: [2, 3, 4], text: 'Every third volley pays x#', icon: 'M62 6a46 46 0 1 0 32 62A38 38 0 0 1 62 6z', rare: true,
+    nightshift:{ name: 'DINORWIG', kind: 'times', n: [2, 3, 4], era: 'denmark', year: '1984', place: 'Wales',
+      story: 'Pumps water up a mountain at night and sends 1,728 MW back down in seconds.', text: 'Every third volley pays x#', icon: 'M62 6a46 46 0 1 0 32 62A38 38 0 0 1 62 6z', rare: true,
       on: { bank: function (v, n, i, c, s) { if (s.volleyNo % 3 === 0) v.mult *= n; } } },
-    longline:  { name: 'LONG LINE', kind: 'times', n: [2, 3, 4], text: 'Volleys of 8 ball hits or more pay x#', icon: 'M8 20h8v70H8z M46 20h8v70h-8z M84 20h8v70h-8z M8 24c10 24 32 24 42 2 10 22 32 22 42-2v9C80 54 60 54 50 38 40 54 20 54 8 33z', rare: true,
+    longline:  { name: 'NIAGARA LINE', kind: 'times', n: [2, 3, 4], era: 'niagara', year: '1896', place: 'Niagara to Buffalo',
+      story: 'Power from the Falls reaches Buffalo, 26 miles away, and the long line is born.', text: 'Volleys of 8 ball hits or more pay x#', icon: 'M8 20h8v70H8z M46 20h8v70h-8z M84 20h8v70h-8z M8 24c10 24 32 24 42 2 10 22 32 22 42-2v9C80 54 60 54 50 38 40 54 20 54 8 33z', rare: true,
       on: { bank: function (v, n) { if (v.hits >= 8) v.mult *= n; } } },
-    sweetspot: { name: 'SWEET SPOT', kind: 'times', n: [1.5, 2, 3], text: 'Catch the ball on the middle of the bat: x#', icon: 'M50 4a46 46 0 1 1 0 92a46 46 0 1 1 0-92z M50 17a33 33 0 1 0 0 66a33 33 0 1 0 0-66z M50 30a20 20 0 1 1 0 40a20 20 0 1 1 0-40z', rare: true,
+    sweetspot: { name: '48.8 HERTZ', kind: 'times', n: [1.5, 2, 3], era: 'europe', year: '2019', place: 'Great Britain',
+      story: 'Frequency drops to 48.8 Hz and a million homes go dark. Keep it in the middle.', text: 'Catch the ball on the middle of the bat: x#', icon: 'M50 4a46 46 0 1 1 0 92a46 46 0 1 1 0-92z M50 17a33 33 0 1 0 0 66a33 33 0 1 0 0-66z M50 30a20 20 0 1 1 0 40a20 20 0 1 1 0-40z', rare: true,
       on: { bank: function (v, n, i) { if (Math.abs(i.off) <= 0.3) v.mult *= n; } } },
-    meltdown:  { name: 'MELTDOWN', kind: 'times', n: [1.5, 2, 2.5], text: 'Breaking a furnace multiplies MULT by #', icon: 'M50 2l10 24 22-14-8 24 24 4-20 16 14 20-25-3 1 25-18-17-18 17 1-25-25 3 14-20L2 40l24-4-8-24 22 14z M50 38a12 12 0 1 0 0 24a12 12 0 1 0 0-24z', rare: true,
+    meltdown:  { name: 'GREAT SMOG', kind: 'times', n: [1.5, 2, 2.5], era: 'denmark', year: '1952', place: 'London',
+      story: 'Five days of coal smoke kill about 4,000 people; later counts say 12,000.', text: 'Breaking a furnace multiplies MULT by #', icon: 'M50 2l10 24 22-14-8 24 24 4-20 16 14 20-25-3 1 25-18-17-18 17 1-25-25 3 14-20L2 40l24-4-8-24 22 14z M50 38a12 12 0 1 0 0 24a12 12 0 1 0 0-24z', rare: true,
       on: { brick: function (v, n, i) { if (i.type === 'furnace') v.mult = Math.ceil(v.mult * n); } } },
-    twin:      { name: 'DIGITAL TWIN', kind: 'times', n: [1, 1, 1], text: 'Works as a copy of the card on its left', icon: 'M8 8h56v66H8z M18 18v46h36V18z M36 82V92h56V26H72v10h10v46z', rare: true, top: 1, on: {} },
-    substation:{ name: 'SUBSTATION', kind: 'tool', n: [20, 35, 50], text: 'The bat is #% wider', icon: 'M4 50l24-22v13h44V28l24 22-24 22V59H28v13z', on: {} },
-    meter:     { name: 'SMART METER', kind: 'tool', n: [4, 3, 2], text: 'Every #th volley adds a ball', icon: 'M50 58a17 17 0 1 1 0 34a17 17 0 1 1 0-34z M22 8a15 15 0 1 1 0 30a15 15 0 1 1 0-30z M78 8a15 15 0 1 1 0 30a15 15 0 1 1 0-30z M28 38l12 20 7-4-12-20z M72 38L60 58l-7-4 12-20z',
+    twin:      { name: 'MASS PRODUCTION', kind: 'times', n: [1, 1, 1], era: 'asia', year: '2010-20', place: 'Worldwide',
+      story: 'Factories make the same panel billions of times and solar power gets 85% cheaper.', text: 'Works as a copy of the card on its left', icon: 'M8 8h56v66H8z M18 18v46h36V18z M36 82V92h56V26H72v10h10v46z', rare: true, top: 1, on: {} },
+    substation:{ name: 'TRANSFORMER', kind: 'tool', n: [20, 35, 50], era: 'ny', year: '1886', place: 'Great Barrington',
+      story: 'William Stanley\'s transformers light a town\'s shops with alternating current.', text: 'The bat is #% wider', icon: 'M4 50l24-22v13h44V28l24 22-24 22V59H28v13z', on: {} },
+    meter:     { name: 'EDISON METER', kind: 'tool', n: [4, 3, 2], era: 'ny', year: '1882', place: 'New York', rare: true,
+      story: 'Each bill comes from zinc plates, weighed every month to see how much current passed.', text: 'Every #th volley adds a ball', icon: 'M50 58a17 17 0 1 1 0 34a17 17 0 1 1 0-34z M22 8a15 15 0 1 1 0 30a15 15 0 1 1 0-30z M78 8a15 15 0 1 1 0 30a15 15 0 1 1 0-30z M28 38l12 20 7-4-12-20z M72 38L60 58l-7-4 12-20z',
       on: { bank: function (v, n, i, c, s) { if (s.volleyNo % n === 0 && s.world) s.world.splitBalls(false); } } },
-    blackstart:{ name: 'BLACK START', kind: 'tool', n: [1, 2, 3], text: 'A lost last ball comes back with its volley, # per era', icon: 'M60 2L16 56h26l-9 42 51-60H56z', on: {} }
+    blackstart:{ name: 'BLACK START', kind: 'tool', n: [1, 2, 3], era: 'denmark', year: '1965', place: 'North-east America',
+      story: '30 million people lose power for up to 13 hours. Grids learn to restart from nothing.', text: 'A lost last ball comes back with its volley, # per era', icon: 'M60 2L16 56h26l-9 42 51-60H56z', on: {} }
   };
   var KIND = { mw: '#1E62F0', mult: '#E8283C', times: '#F2A900', tool: '#12905A' };
-  var FIRST = ['baseload', 'gasbridge', 'coalexit', 'windfarm', 'peaker', 'longline'];   // plain ones for the first pick of a run
+  var NOW = 3;   // a card from the era being played (or about to be) is this much likelier, so the hand follows history
 
   function numberOf(id, lvl) { return GB.CARDS[id].n[lvl - 1]; }
   function cardText(id, lvl) {
@@ -5788,15 +5810,21 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     return true;
   };
   P.drawOffers = function () {
-    var self = this, own = {}, pool = [];
+    var self = this, own = {}, pool = [], first = !this.cards.length;
     this.cards.forEach(function (c) { own[c.id] = c.lvl; });
-    var ids = this.cards.length ? Object.keys(GB.CARDS) : FIRST;
     var rareWeight = this.banked >= this.demand * 1.7 ? 1.1 : 0.45;   // a well supplied era brings better cards
-    ids.forEach(function (id) {
-      var d = GB.CARDS[id], lvl = (own[id] || 0) + 1;
-      if (lvl > (d.top || MAX_LVL) || (id === 'twin' && !self.cards.length)) return;
-      pool.push({ id: id, lvl: lvl, w: own[id] ? 1.5 : d.rare ? rareWeight : 1 });
-    });
+    // The pick after a boss leads into the next era, so it offers that era's story
+    var order = GB.ERA_ORDER, now = order.indexOf((this.stageBeat === 'boss' && this.nextEraId()) || this.eraId), reach = Math.max(0, now);
+    function fill() {
+      pool = [];
+      Object.keys(GB.CARDS).forEach(function (id) {
+        var d = GB.CARDS[id], lvl = (own[id] || 0) + 1, at = order.indexOf(d.era);
+        if (lvl > (d.top || MAX_LVL) || at > reach || (first && (d.rare || id === 'twin'))) return;   // the first pick of a run is plain
+        pool.push({ id: id, lvl: lvl, w: own[id] ? 1.5 : (d.rare ? rareWeight : 1) * (at === now ? NOW : 1) });
+      });
+    }
+    fill();
+    while (pool.length < 3 && reach < order.length - 1) { reach++; fill(); }   // too few left from history so far: borrow from the next era
     var out = [];
     while (out.length < 3 && pool.length) {
       var sum = pool.reduce(function (a, o) { return a + o.w; }, 0), r = Math.random() * sum, k = 0;
@@ -5860,6 +5888,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
 
   // ---------- drawing ----------
   var LABEL = '900 #px "Arial Narrow", "Roboto Condensed", "Arial", sans-serif', BODY = '700 #px "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  var STORY = 'italic 600 #px Georgia, "Times New Roman", serif', ROW_H = 350;   // ROW_H: a phone offer holds name, rule and the history line
   function fit(ctx, font, size, str, maxW) { do { ctx.font = font.replace('#', size); } while (ctx.measureText(str).width > maxW && --size > 12); return size; }
   function wrap(ctx, str, maxW) {
     var lines = [], line = '';
@@ -5876,6 +5905,13 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     if (top === 1) return;
     for (var i = 0; i < top; i++) { ctx.beginPath(); ctx.arc(x + i * r * 2.7, y, r, 0, Math.PI * 2); ctx.fillStyle = i < lvl ? on : off; ctx.fill(); }
   }
+  // The history line under the rule: the largest size whose lines fit between top and bottom
+  function story(ctx, d, x, top, bottom, maxW, size) {
+    var str = d.place + ': ' + d.story, lines;
+    for (; size >= 20; size -= 2) { ctx.font = STORY.replace('#', size); lines = wrap(ctx, str, maxW); if (lines.length * size * 1.2 <= bottom - top) break; }
+    ctx.fillStyle = 'rgba(20,17,12,0.72)';
+    lines.forEach(function (l, i) { ctx.fillText(l, x, top + size * 0.6 + i * size * 1.2); });
+  }
   // shape: chip (in the dock), row (phone pick), tall (desktop pick)
   function cardTexture(scene, id, lvl, shape, w, h, owned) {
     var key = 'card_' + [id, lvl, shape, w, h, owned ? 1 : 0].join('_');
@@ -5890,13 +5926,16 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
       ctx.fillStyle = ink; ctx.textAlign = 'center'; fit(ctx, LABEL, Math.round(h * 0.2), d.name, w - 24); ctx.fillText(d.name, w / 2, h * 0.81);
       pips(ctx, id, lvl, 20, 21, h * 0.04, '#FFFFFF', 'rgba(255,255,255,0.35)');
     } else {
-      var row = shape === 'row', iw = row ? h : w, ih = row ? h : h * 0.44;
+      var row = shape === 'row', iw = row ? Math.min(h, 250) : w, ih = row ? h : Math.round(h * 0.38), told = row ? h >= 250 : true;   // a short row (the hand of five) has no room for history
       ctx.fillStyle = c; ctx.fillRect(0, 0, iw, ih);
-      drawIcon(ctx, id, iw / 2, ih / 2 + 4, Math.min(iw, ih) * 0.62, '#FFFFFF');
-      var tx = row ? iw + 32 : 36, tw = row ? w - iw - 64 : w - 72, ty = row ? h * 0.24 : ih + 56;
-      ctx.fillStyle = ink; ctx.textAlign = 'left'; fit(ctx, LABEL, row ? 56 : 62, d.name, tw); ctx.fillText(d.name, tx, ty);
-      ctx.font = BODY.replace('#', 40);
-      wrap(ctx, cardText(id, lvl), tw).forEach(function (l, i) { ctx.fillText(l, tx, ty + (row ? 58 : 66) + i * 48); });
+      drawIcon(ctx, id, iw / 2, told ? ih * 0.44 : ih / 2 + 4, Math.min(iw, ih) * (told ? 0.5 : 0.62), '#FFFFFF');
+      if (told) { ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; fit(ctx, LABEL, row ? 44 : 48, d.year, iw - 30); ctx.fillText(d.year, iw / 2, ih - (row ? 36 : 34)); }
+      var tx = row ? iw + 30 : 36, tw = row ? w - iw - 56 : w - 72, ty = row ? (told ? 50 : h * 0.24) : ih + 50;
+      ctx.fillStyle = ink; ctx.textAlign = 'left'; fit(ctx, LABEL, row ? 52 : 60, d.name, tw); ctx.fillText(d.name, tx, ty);
+      ctx.font = BODY.replace('#', row && told ? 34 : 38);
+      var lh = row && told ? 40 : 46, rule = wrap(ctx, cardText(id, lvl), tw);
+      rule.forEach(function (l, i) { ctx.fillText(l, tx, ty + (row ? 52 : 60) + i * lh); });
+      if (told) story(ctx, d, tx, ty + (row ? 52 : 60) + rule.length * lh - lh / 2 + 14, row ? h - 20 : h - 64, tw, row ? 34 : 30);
       if (row) pips(ctx, id, lvl, 28, 28, 8, '#FFFFFF', 'rgba(255,255,255,0.35)'); else pips(ctx, id, lvl, tx + 9, h - 34, 9, c, 'rgba(20,17,12,0.2)');
       ctx.font = BODY.replace('#', 30); ctx.textAlign = 'right'; ctx.fillStyle = owned ? c : 'rgba(20,17,12,0.6)';
       ctx.fillText(owned ? 'LEVEL UP' : d.rare ? 'RARE' : '', w - 34, h - 34);
@@ -5908,7 +5947,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
 
   function offerFace(scene, o) {
     var own = scene.cards.some(function (c) { return c.id === o.id; });
-    return GEO.LAND ? cardTexture(scene, o.id, o.lvl, 'tall', 600, 760, own) : cardTexture(scene, o.id, o.lvl, 'row', 940, 300, own);
+    return GEO.LAND ? cardTexture(scene, o.id, o.lvl, 'tall', 600, 760, own) : cardTexture(scene, o.id, o.lvl, 'row', 940, ROW_H, own);
   }
   function openPick(scene) {
     var pick = scene.cardPick, era = scene.eraId, D = 100, objs = [], cards = [], focus = -1, swap = pick.stage === 'swap', cx = GEO.CX;
@@ -5923,7 +5962,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
 
     var list = swap ? scene.cards : pick.offers;
     if (boss && !swap && scene.demandShort) keep(GB.Look.text(scene, era, cx, 420, 'DEMAND MISSED' + (scene.unlimitedLives ? '' : ' - 1 LIFE LOST'), GEO.LAND ? 56 : 44, 0xff6b5e), D + 1);
-    var tall = GEO.LAND, z = tall && swap ? 0.7 : 1, w = tall ? 600 : 940, h = tall ? 760 : swap ? 180 : 300;   // z: a hand of five is shown smaller
+    var tall = GEO.LAND, z = tall && swap ? 0.7 : 1, w = tall ? 600 : 940, h = tall ? 760 : swap ? 180 : ROW_H;   // z: a hand of five is shown smaller
     if (swap) {
       keep(scene.add.image(cx, 490, cardTexture(scene, pick.chosen.id, pick.chosen.lvl, 'row', 940, 180)), D + 2);
       keep(scene.add.rectangle(cx, 490, 956, 196, 0, 0).setStrokeStyle(8, 0xffd93d, 1), D + 3);
@@ -5931,7 +5970,7 @@ window.GB=window.GB||{};window.GB.ART={"title":"art/title.webp?v=b433784a84","ti
     list.forEach(function (o, i) {
       var x, y;
       if (tall) { x = cx + (i - (list.length - 1) / 2) * (w * z + (swap ? 40 : 60)); y = swap ? 910 : 880; }
-      else { x = cx; y = swap ? 745 + i * 196 : 640 + i * 330; }
+      else { x = cx; y = swap ? 745 + i * 196 : 640 + i * (ROW_H + 30); }
       var img = keep(scene.add.image(x, y + 90, swap ? cardTexture(scene, o.id, o.lvl, tall ? 'tall' : 'row', w, h) : offerFace(scene, o)).setScale(z).setAlpha(0).setInteractive({ useHandCursor: true }), D + 2);
       cards.push({ img: img, y: y, act: function () { if (swap) scene.chooseSwap(i); else scene.chooseCard(i); } });
       if (GEO.LAND) keep(GB.Look.text(scene, era, x, y + h * z / 2 + 62, String(i + 1), 60, 0xbcc6d8), D + 2);
